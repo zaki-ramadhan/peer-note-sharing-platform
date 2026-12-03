@@ -17,6 +17,7 @@ export default defineConfig({
       '@contexts': fileURLToPath(new URL('./src/contexts', import.meta.url)),
       '@hooks': fileURLToPath(new URL('./src/hooks', import.meta.url)),
       '@utils': fileURLToPath(new URL('./src/utils', import.meta.url)),
+      '@constants': fileURLToPath(new URL('./src/constants', import.meta.url)),
       '@services': fileURLToPath(new URL('./src/services', import.meta.url)),
       '@data': fileURLToPath(new URL('./src/data', import.meta.url)),
       '@assets': fileURLToPath(new URL('./src/assets', import.meta.url)),
