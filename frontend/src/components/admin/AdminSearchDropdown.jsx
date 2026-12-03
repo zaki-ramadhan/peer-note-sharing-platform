@@ -1,6 +1,13 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router';
-import { Search, Users, FileText, BarChart3, Settings, Home } from 'lucide-react';
+import {
+    MagnifierIcon as Search,
+    UsersGroupRoundedIcon as Users,
+    DocumentTextIcon as FileText,
+    Chart2Icon as BarChart3,
+    SettingsIcon as Settings,
+    Home2Icon as Home
+} from '@solar-icons/react/linear';
 
 const AdminSearchDropdown = ({ isOpen, searchQuery, onClose }) => {
     const [searchResults, setSearchResults] = useState([]);
@@ -172,17 +179,17 @@ const AdminSearchDropdown = ({ isOpen, searchQuery, onClose }) => {
     if (!isOpen) return null;
 
     return (
-        <div className="absolute top-full left-0 right-0 mt-2 bg-gray-800/95 backdrop-blur-lg border border-gray-700/50 rounded-xl shadow-xl max-h-96 overflow-y-auto z-50">
+        <div className="absolute top-full left-0 right-0 mt-2 bg-gray-800/95 backdrop-blur-lg border border-slate-800 rounded-lg  max-h-96 overflow-y-auto z-50">
             {isLoading ? (
                 <div className="p-4 text-center">
                     <div className="animate-spin rounded-full h-6 w-6 border-b-2 border-blue-500 mx-auto"></div>
-                    <p className="text-sm text-gray-400 mt-2">Mencari...</p>
+                    <p className="text-base text-gray-400 mt-2">Mencari...</p>
                 </div>
             ) : searchResults.length === 0 && searchQuery.trim() ? (
                 <div className="p-6 text-center">
                     <Search className="h-12 w-12 text-gray-500 mx-auto mb-3" />
-                    <h3 className="text-sm font-medium text-white mb-1">Tidak ada hasil</h3>
-                    <p className="text-xs text-gray-400">
+                    <h3 className="text-base font-medium text-white mb-1">Tidak ada hasil</h3>
+                    <p className="text-base text-gray-400">
                         Coba gunakan kata kunci yang berbeda
                     </p>
                 </div>
@@ -191,7 +198,7 @@ const AdminSearchDropdown = ({ isOpen, searchQuery, onClose }) => {
                     {/* Menu Items */}
                     {searchResults.filter(item => item.type === 'menu').length > 0 && (
                         <div className="mb-2">
-                            <div className="px-4 py-2 text-xs font-semibold text-gray-400 uppercase tracking-wide border-b border-gray-700/50">
+                            <div className="px-4 py-2 text-base font-medium text-gray-400  border-b border-slate-800">
                                 Menu Admin
                             </div>
                             {searchResults.filter(item => item.type === 'menu').map((item) => (
@@ -205,10 +212,10 @@ const AdminSearchDropdown = ({ isOpen, searchQuery, onClose }) => {
                                         <item.icon className="h-4 w-4 text-blue-400" />
                                     </div>
                                     <div className="flex-1 min-w-0">
-                                        <h4 className="text-sm font-medium text-white truncate">
+                                        <h4 className="text-base font-medium text-white truncate">
                                             {item.title}
                                         </h4>
-                                        <p className="text-xs text-gray-400 truncate">
+                                        <p className="text-base text-gray-400 truncate">
                                             {item.description}
                                         </p>
                                     </div>
@@ -220,7 +227,7 @@ const AdminSearchDropdown = ({ isOpen, searchQuery, onClose }) => {
                     {/* Quick Actions */}
                     {searchResults.filter(item => item.type === 'action').length > 0 && (
                         <div className="mb-2">
-                            <div className="px-4 py-2 text-xs font-semibold text-gray-400 uppercase tracking-wide border-b border-gray-700/50">
+                            <div className="px-4 py-2 text-base font-medium text-gray-400  border-b border-slate-800">
                                 Aksi Cepat
                             </div>
                             {searchResults.filter(item => item.type === 'action').map((item) => (
@@ -236,10 +243,10 @@ const AdminSearchDropdown = ({ isOpen, searchQuery, onClose }) => {
                                         <Settings className="h-4 w-4 text-purple-400" />
                                     </div>
                                     <div className="flex-1 min-w-0">
-                                        <h4 className="text-sm font-medium text-white truncate">
+                                        <h4 className="text-base font-medium text-white truncate">
                                             {item.title}
                                         </h4>
-                                        <p className="text-xs text-gray-400 truncate">
+                                        <p className="text-base text-gray-400 truncate">
                                             {item.description}
                                         </p>
                                     </div>
@@ -251,8 +258,8 @@ const AdminSearchDropdown = ({ isOpen, searchQuery, onClose }) => {
             ) : searchQuery.trim() === '' ? (
                 <div className="p-6 text-center">
                     <Search className="h-12 w-12 text-gray-500 mx-auto mb-3" />
-                    <h3 className="text-sm font-medium text-white mb-1">Cari di panel admin</h3>
-                    <p className="text-xs text-gray-400">
+                    <h3 className="text-base font-medium text-white mb-1">Cari di panel admin</h3>
+                    <p className="text-base text-gray-400">
                         Ketik untuk mencari menu, pengaturan, atau aksi
                     </p>
                 </div>

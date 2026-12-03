@@ -1,18 +1,18 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router';
 import {
-    Bell,
-    UserPlus,
-    FileText,
-    AlertTriangle,
-    Shield,
-    Settings,
-    CheckCircle,
-    Clock,
-    X,
-    Trash2,
-    CheckCheck
-} from 'lucide-react';
+    BellIcon as Bell,
+    UserPlusIcon as UserPlus,
+    DocumentTextIcon as FileText,
+    DangerTriangleIcon as AlertTriangle,
+    ShieldIcon as Shield,
+    SettingsIcon as Settings,
+    CheckCircleIcon as CheckCircle,
+    ClockCircleIcon as Clock,
+    CloseIcon as X,
+    TrashBinTrashIcon as Trash2,
+    CheckReadIcon as CheckCheck
+} from '@solar-icons/react/linear';
 
 const AdminNotificationDropdown = ({ isOpen, onClose, onUnreadCountChange }) => {
     const [notifications, setNotifications] = useState([]);
@@ -170,14 +170,14 @@ const AdminNotificationDropdown = ({ isOpen, onClose, onUnreadCountChange }) => 
             onUnreadCountChange(0);
         }
     }; if (!isOpen) return null;
-    return (<div className="admin-notification-dropdown absolute right-0 mt-2 w-80 sm:w-96 bg-gray-800/95 backdrop-blur-lg border border-gray-700/50 rounded-xl shadow-xl max-h-96 overflow-hidden z-50">
+    return (<div className="admin-notification-dropdown absolute right-0 mt-2 w-80 sm:w-96 bg-gray-800/95 backdrop-blur-lg border border-slate-800 rounded-lg  max-h-96 overflow-hidden z-50">
         {/* Header */}
-        <div className="flex items-center justify-between px-3 sm:px-4 py-3 border-b border-gray-700/50">
+        <div className="flex items-center justify-between px-3 sm:px-4 py-3 border-b border-slate-800">
             <div className="flex items-center space-x-2 min-w-0">
                 <Bell className="h-5 w-5 text-blue-400 flex-shrink-0" />
-                <h3 className="text-sm font-semibold text-white truncate">Notifikasi Admin</h3>
+                <h3 className="text-base font-medium text-white truncate">Notifikasi Admin</h3>
                 {unreadCount > 0 && (
-                    <span className="px-2 py-1 text-xs font-bold text-white bg-red-500 rounded-full flex-shrink-0">
+                    <span className="px-2 py-1 text-base font-medium text-white bg-red-500 rounded-full flex-shrink-0">
                         {unreadCount}
                     </span>
                 )}
@@ -186,7 +186,7 @@ const AdminNotificationDropdown = ({ isOpen, onClose, onUnreadCountChange }) => 
                 {unreadCount > 0 && (
                     <button
                         onClick={markAllAsRead}
-                        className="text-xs text-blue-400 hover:text-blue-300 font-medium flex items-center space-x-1 p-1"
+                        className="text-base text-blue-400 hover:text-blue-300 font-medium flex items-center space-x-1 p-1"
                         title="Tandai semua sebagai dibaca"
                     >
                         <CheckCheck className="h-3 w-3" />
@@ -198,7 +198,7 @@ const AdminNotificationDropdown = ({ isOpen, onClose, onUnreadCountChange }) => 
                 {notifications.length > 0 && unreadCount === 0 && (
                     <button
                         onClick={deleteAllNotifications}
-                        className="text-xs text-red-400 hover:text-red-300 font-medium flex items-center space-x-1 p-1"
+                        className="text-base text-red-400 hover:text-red-300 font-medium flex items-center space-x-1 p-1"
                         title="Hapus semua notifikasi"
                     >
                         <Trash2 className="h-3 w-3" />
@@ -217,8 +217,8 @@ const AdminNotificationDropdown = ({ isOpen, onClose, onUnreadCountChange }) => 
             {notifications.length === 0 ? (
                 <div className="p-6 text-center">
                     <Bell className="h-12 w-12 text-gray-500 mx-auto mb-3" />
-                    <h3 className="text-sm font-medium text-white mb-1">Tidak ada notifikasi</h3>
-                    <p className="text-xs text-gray-400">
+                    <h3 className="text-base font-medium text-white mb-1">Tidak ada notifikasi</h3>
+                    <p className="text-base text-gray-400">
                         Notifikasi admin akan muncul di sini
                     </p>
                 </div>
@@ -234,7 +234,7 @@ const AdminNotificationDropdown = ({ isOpen, onClose, onUnreadCountChange }) => 
                                 {unreadNotifications.length > 0 && (
                                     <div>
                                         <div className="px-4 py-2 bg-blue-900/20 border-b border-blue-600/30">
-                                            <h4 className="text-xs font-semibold text-blue-300 uppercase tracking-wide flex items-center">
+                                            <h4 className="text-base font-medium text-blue-300  flex items-center">
                                                 <div className="w-2 h-2 bg-blue-500 rounded-full mr-2"></div>
                                                 Belum Dibaca ({unreadNotifications.length})
                                             </h4>
@@ -253,14 +253,14 @@ const AdminNotificationDropdown = ({ isOpen, onClose, onUnreadCountChange }) => 
                                                         <div className="flex-1 min-w-0">
                                                             <div className="flex items-start justify-between">
                                                                 <div className="flex-1 min-w-0">
-                                                                    <h4 className="text-sm font-medium text-white truncate pr-2">
+                                                                    <h4 className="text-base font-medium text-white truncate pr-2">
                                                                         {notification.title}
                                                                     </h4>
-                                                                    <p className="text-xs text-gray-400 mt-1 line-clamp-2">
+                                                                    <p className="text-base text-gray-400 mt-1 line-clamp-2">
                                                                         {notification.message}
                                                                     </p>
                                                                     <div className="flex items-center justify-between mt-2">
-                                                                        <div className="flex items-center space-x-1 text-xs text-gray-500">
+                                                                        <div className="flex items-center space-x-1 text-base text-gray-500">
                                                                             <Clock className="h-3 w-3 flex-shrink-0" />
                                                                             <span className="truncate">{formatTimeAgo(notification.timestamp)}</span>
                                                                         </div>
@@ -278,7 +278,7 @@ const AdminNotificationDropdown = ({ isOpen, onClose, onUnreadCountChange }) => 
                                                     </div>
 
                                                     {/* Action buttons */}
-                                                    <div className="mt-3 flex items-center space-x-2 text-xs">
+                                                    <div className="mt-3 flex items-center space-x-2 text-base">
                                                         {notification.action && (
                                                             <Link
                                                                 to={notification.action}
@@ -309,7 +309,7 @@ const AdminNotificationDropdown = ({ isOpen, onClose, onUnreadCountChange }) => 
                                 {readNotifications.length > 0 && (
                                     <div>
                                         <div className="px-4 py-2 bg-gray-700/20 border-b border-gray-600/30">
-                                            <h4 className="text-xs font-semibold text-gray-400 uppercase tracking-wide flex items-center">
+                                            <h4 className="text-base font-medium text-gray-400  flex items-center">
                                                 <CheckCircle className="w-3 h-3 mr-2 text-green-400" />
                                                 Sudah Dibaca ({readNotifications.length})
                                             </h4>
@@ -328,14 +328,14 @@ const AdminNotificationDropdown = ({ isOpen, onClose, onUnreadCountChange }) => 
                                                         <div className="flex-1 min-w-0">
                                                             <div className="flex items-start justify-between">
                                                                 <div className="flex-1 min-w-0">
-                                                                    <h4 className="text-sm font-medium text-gray-300 truncate pr-2">
+                                                                    <h4 className="text-base font-medium text-gray-300 truncate pr-2">
                                                                         {notification.title}
                                                                     </h4>
-                                                                    <p className="text-xs text-gray-400 mt-1 line-clamp-2">
+                                                                    <p className="text-base text-gray-400 mt-1 line-clamp-2">
                                                                         {notification.message}
                                                                     </p>
                                                                     <div className="flex items-center mt-2">
-                                                                        <div className="flex items-center space-x-1 text-xs text-gray-500">
+                                                                        <div className="flex items-center space-x-1 text-base text-gray-500">
                                                                             <Clock className="h-3 w-3 flex-shrink-0" />
                                                                             <span className="truncate">{formatTimeAgo(notification.timestamp)}</span>
                                                                         </div>
@@ -357,7 +357,7 @@ const AdminNotificationDropdown = ({ isOpen, onClose, onUnreadCountChange }) => 
                                                             <Link
                                                                 to={notification.action}
                                                                 onClick={onClose}
-                                                                className="text-xs text-blue-400 hover:text-blue-300 font-medium truncate"
+                                                                className="text-base text-blue-400 hover:text-blue-300 font-medium truncate"
                                                             >
                                                                 Lihat Detail
                                                             </Link>
@@ -376,21 +376,21 @@ const AdminNotificationDropdown = ({ isOpen, onClose, onUnreadCountChange }) => 
             )}
         </div>            {/* Footer */}
         {notifications.length > 0 && (
-            <div className="border-t border-gray-700/50 bg-gray-800/50">
+            <div className="border-t border-slate-800 bg-gray-800/50">
                 <div className="px-3 sm:px-4 py-3">
                     <Link
                         to="/admin/notifications"
                         onClick={onClose}
-                        className="block w-full text-center text-sm text-blue-400 hover:text-blue-300 font-medium truncate"
+                        className="block w-full text-center text-base text-blue-400 hover:text-blue-300 font-medium truncate"
                     >
                         Lihat Semua Notifikasi
                     </Link>
                 </div>                    {/* Clear All Section - Only show if ALL notifications are read (no unread notifications) */}
                 {notifications.length > 0 && unreadCount === 0 && (
-                    <div className="px-2 sm:px-3 py-2 border-t border-gray-700/50 bg-red-900/10">
+                    <div className="px-2 sm:px-3 py-2 border-t border-slate-800 bg-red-900/10">
                         <button
                             onClick={deleteAllNotifications}
-                            className="w-full flex items-center justify-center space-x-2 px-3 sm:px-4 py-2 sm:py-3 text-xs sm:text-sm text-red-400 hover:text-red-300 hover:bg-red-900/30 rounded-lg transition-all duration-200 font-medium border border-red-700/50 hover:border-red-600/70"
+                            className="w-full flex items-center justify-center space-x-2 px-3 sm:px-4 py-2 sm:py-3 text-base sm:text-base text-red-400 hover:text-red-300 hover:bg-red-900/30 rounded-lg transition-all duration-200 font-medium border border-red-700/50 hover:border-red-600/70"
                             title="Hapus semua notifikasi"
                         >
                             <Trash2 className="h-3 w-3 sm:h-4 sm:w-4 flex-shrink-0" />
