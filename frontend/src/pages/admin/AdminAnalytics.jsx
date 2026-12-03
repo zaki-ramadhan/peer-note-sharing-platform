@@ -1,29 +1,29 @@
 /* eslint-disable no-unused-vars */
 import { useState } from 'react';
 import {
-    BarChart3,
-    Users,
-    FileText,
-    TrendingUp,
-    TrendingDown,
-    Calendar,
-    Search,
-    Download,
-    Star,
-    Award
-} from 'lucide-react';
+    Chart2Icon as BarChart3,
+    UsersGroupRoundedIcon as Users,
+    DocumentTextIcon as FileText,
+    GraphUpIcon as TrendingUp,
+    GraphDownIcon as TrendingDown,
+    CalendarIcon as Calendar,
+    MagnifierIcon as Search,
+    DownloadIcon as Download,
+    StarIcon as Star,
+    CupIcon as Award
+} from '@solar-icons/react/linear';
 import { Dropdown } from 'primereact/dropdown';
 
 /*
 STANDARD DROPDOWN STYLING PATTERN (AdminAnalytics Style):
-- itemTemplate with: "flex items-center py-1 text-white rounded-lg transition-colors text-sm"
-- valueTemplate with: "flex items-center text-white text-sm"
-- pt.root: "bg-gray-700/50 border border-gray-600 rounded-md text-white min-h-[38px] focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-sm flex items-center"
-- pt.input: "text-white bg-transparent px-3 h-full w-full text-sm flex items-center"
+- itemTemplate with: "flex items-center py-1 text-white rounded-lg transition-colors text-base"
+- valueTemplate with: "flex items-center text-white text-base"
+- pt.root: "bg-gray-700/50 border border-gray-600 rounded-md text-white min-h-[38px] focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-base flex items-center"
+- pt.input: "text-white bg-transparent px-3 h-full w-full text-base flex items-center"
 - pt.trigger: "text-gray-400 hover:text-white w-8 h-8 flex items-center justify-center"
-- pt.panel: "bg-gray-800/95 backdrop-blur-sm border border-gray-700/50 rounded-xl shadow-xl mt-1 z-50"
+- pt.panel: "bg-slate-900 border border-slate-800 rounded-lg  mt-1 z-50"
 - pt.wrapper: "max-h-48 overflow-y-auto"
-- pt.item: "text-white hover:bg-gray-700/50 px-3 py-2 cursor-pointer transition-colors border-none text-sm"
+- pt.item: "text-white hover:bg-gray-700/50 px-3 py-2 cursor-pointer transition-colors border-none text-base"
 */
 
 
@@ -186,16 +186,16 @@ const AdminAnalytics = () => {
         const matchesSearch = user.name.toLowerCase().includes(searchQuery.toLowerCase());
         return matchesSearch;
     }); const StatCard = ({ title, value, change, trend, suffix = '', icon: Icon }) => (
-        <div className="bg-gray-800/50 backdrop-blur-sm p-6 rounded-xl shadow-lg border border-gray-700/50 hover:bg-gray-800/70 transition-all duration-200">
+        <div className=" hover:bg-gray-800/70 transition-all duration-200">
             <div className="flex items-center justify-between">
                 <div className="flex-1">
                     <div className="flex items-center gap-3 mb-3">
-                        <div className="w-10 h-10 bg-gradient-to-br from-blue-600 to-purple-600 rounded-lg flex items-center justify-center flex-shrink-0">
+                        <div className="w-10 h-10 bg-blue-600 rounded-lg flex items-center justify-center flex-shrink-0">
                             <Icon className="h-5 w-5 text-white" />
                         </div>
-                        <p className="text-sm font-medium text-gray-400 leading-tight">{title}</p>
+                        <p className="text-base font-medium text-gray-400 leading-tight">{title}</p>
                     </div>
-                    <p className="text-2xl font-bold text-white mb-2">
+                    <p className="text-2xl font-medium text-white mb-2">
                         {typeof value === 'number' ? value.toLocaleString() : value}{suffix}
                     </p>
                     <div className="flex items-center flex-wrap">
@@ -204,10 +204,10 @@ const AdminAnalytics = () => {
                         ) : (
                             <TrendingDown className="h-4 w-4 text-red-400 mr-1 flex-shrink-0" />
                         )}
-                        <span className={`text-sm font-medium ${trend === 'up' ? 'text-green-400' : 'text-red-400'}`}>
+                        <span className={`text-base font-medium ${trend === 'up' ? 'text-green-400' : 'text-red-400'}`}>
                             {change > 0 ? '+' : ''}{change}%
                         </span>
-                        <span className="text-sm text-gray-500 ml-1">vs periode sebelumnya</span>
+                        <span className="text-base text-gray-500 ml-1">vs periode sebelumnya</span>
                     </div>
                 </div>
             </div>
@@ -222,22 +222,22 @@ const AdminAnalytics = () => {
                         <div key={index} className="flex-1 flex flex-col items-center max-w-20">
                             <div className="flex items-end space-x-1 mb-3 h-48">
                                 <div
-                                    className="w-3 bg-gradient-to-t from-blue-600 to-blue-400 rounded-t transition-all duration-300 hover:opacity-80"
+                                    className="w-3 bg-blue-600 rounded-t transition-all duration-300 hover:opacity-80"
                                     style={{ height: `${Math.max(8, (item.users / maxValue) * 135)}px` }}
                                     title={`Pengguna: ${item.users}`}
                                 />
                                 <div
-                                    className="w-3 bg-gradient-to-t from-green-600 to-green-400 rounded-t transition-all duration-300 hover:opacity-80"
+                                    className="w-3 bg-emerald-600 rounded-t transition-all duration-300 hover:opacity-80"
                                     style={{ height: `${Math.max(8, (item.notes / maxValue) * 135)}px` }}
                                     title={`Catatan: ${item.notes}`}
                                 />
                                 <div
-                                    className="w-3 bg-gradient-to-t from-purple-600 to-purple-400 rounded-t transition-all duration-300 hover:opacity-80"
+                                    className="w-3 bg-slate-400 rounded-t transition-all duration-300 hover:opacity-80"
                                     style={{ height: `${Math.max(8, (item.posts / maxValue) * 135)}px` }}
                                     title={`Postingan: ${item.posts}`}
                                 />
                             </div>
-                            <span className="text-xs text-gray-400 text-center leading-tight">
+                            <span className="text-base text-gray-400 text-center leading-tight">
                                 {new Date(item.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}
                             </span>
                         </div>
@@ -245,16 +245,16 @@ const AdminAnalytics = () => {
                 </div>
                 <div className="flex justify-center mt-6 space-x-6 flex-wrap gap-2">
                     <div className="flex items-center">
-                        <div className="w-3 h-3 bg-gradient-to-r from-blue-600 to-blue-400 rounded mr-2"></div>
-                        <span className="text-sm text-gray-400">Pengguna</span>
+                        <div className="w-3 h-3 bg-blue-600 rounded mr-2"></div>
+                        <span className="text-base text-gray-400">Pengguna</span>
                     </div>
                     <div className="flex items-center">
-                        <div className="w-3 h-3 bg-gradient-to-r from-green-600 to-green-400 rounded mr-2"></div>
-                        <span className="text-sm text-gray-400">Catatan</span>
+                        <div className="w-3 h-3 bg-emerald-600 rounded mr-2"></div>
+                        <span className="text-base text-gray-400">Catatan</span>
                     </div>
                     <div className="flex items-center">
-                        <div className="w-3 h-3 bg-gradient-to-r from-purple-600 to-purple-400 rounded mr-2"></div>
-                        <span className="text-sm text-gray-400">Postingan</span>
+                        <div className="w-3 h-3 bg-slate-400 rounded mr-2"></div>
+                        <span className="text-base text-gray-400">Postingan</span>
                     </div>
                 </div>
             </div>
@@ -266,17 +266,17 @@ const AdminAnalytics = () => {
             {/* Header */}
             <div className="md:flex md:items-center md:justify-between">
                 <div className="min-w-0 flex-1">
-                    <h2 className="text-2xl font-bold leading-7 text-white sm:truncate sm:text-3xl sm:tracking-tight">
+                    <h2 className="text-2xl font-medium leading-7 text-white sm:truncate sm:text-3xl sm:tracking-tight">
                         Dashboard Analitik
                     </h2>
-                    <p className="mt-1 text-sm text-gray-400">
+                    <p className="mt-1 text-base text-gray-400">
                         Wawasan platform dan metrik kinerja.
                     </p>
                 </div>
             </div>
 
             {/* Filters */}
-            <div className="bg-gray-800/50 backdrop-blur-sm p-6 rounded-xl shadow-lg border border-gray-700/50">
+            <div className="bg-slate-900 p-6 rounded-lg  border border-slate-800">
                 <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
                     {/* Search */}
                     <div className="relative">
@@ -286,7 +286,7 @@ const AdminAnalytics = () => {
                             placeholder="Cari konten dan pengguna..."
                             value={searchQuery}
                             onChange={(e) => setSearchQuery(e.target.value)}
-                            className="w-full pl-10 pr-3 py-2 border border-gray-600 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 bg-gray-700/50 text-white text-sm placeholder-gray-400"
+                            className="w-full pl-10 pr-3 py-2 border border-gray-600 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 bg-gray-700/50 text-white text-base placeholder-gray-400"
                         />
                     </div>                    {/* Subject Filter */}
                     <Dropdown
@@ -295,31 +295,31 @@ const AdminAnalytics = () => {
                         options={subjectOptions}
                         placeholder="Pilih Mata Pelajaran"
                         className="w-full" itemTemplate={(option) => (
-                            <div className="flex items-center py-1 text-white rounded-lg transition-colors text-sm">
+                            <div className="flex items-center py-1 text-white rounded-lg transition-colors text-base">
                                 {option.label}
                             </div>
                         )} valueTemplate={(option) => (
-                            <div className="flex items-center text-white text-sm">
+                            <div className="flex items-center text-white text-base">
                                 {option ? option.label : 'Pilih Mata Pelajaran'}
                             </div>
                         )}
                         pt={{
                             root: {
-                                className: 'bg-gray-700/50 border border-gray-600 rounded-md text-white min-h-[38px] focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-sm flex items-center'
+                                className: 'bg-gray-700/50 border border-gray-600 rounded-md text-white min-h-[38px] focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-base flex items-center'
                             },
                             input: {
-                                className: 'text-white bg-transparent px-3 h-full w-full text-sm flex items-center'
+                                className: 'text-white bg-transparent px-3 h-full w-full text-base flex items-center'
                             },
                             trigger: {
                                 className: 'text-gray-400 hover:text-white w-8 h-8 flex items-center justify-center'
                             },
                             panel: {
-                                className: 'bg-gray-800/95 backdrop-blur-sm border border-gray-700/50 rounded-xl shadow-xl mt-1 z-50'
+                                className: 'bg-slate-900 border border-slate-800 rounded-lg  mt-1 z-50'
                             }, wrapper: {
                                 className: 'max-h-48 overflow-y-auto'
                             },
                             item: {
-                                className: 'text-white hover:bg-gray-700/50 px-3 py-2 cursor-pointer transition-colors border-none text-sm'
+                                className: 'text-white hover:bg-gray-700/50 px-3 py-2 cursor-pointer transition-colors border-none text-base'
                             }
                         }}
                     />
@@ -330,38 +330,38 @@ const AdminAnalytics = () => {
                         options={timeRangeOptions}
                         placeholder="Pilih Rentang Waktu"
                         className="w-full" itemTemplate={(option) => (
-                            <div className="flex items-center py-1 text-white rounded-lg transition-colors text-sm">
+                            <div className="flex items-center py-1 text-white rounded-lg transition-colors text-base">
                                 {option.label}
                             </div>
                         )} valueTemplate={(option) => (
-                            <div className="flex items-center text-white text-sm">
+                            <div className="flex items-center text-white text-base">
                                 {option ? option.label : 'Pilih Rentang Waktu'}
                             </div>
                         )}
                         pt={{
                             root: {
-                                className: 'bg-gray-700/50 border border-gray-600 rounded-md text-white min-h-[38px] focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-sm flex items-center'
+                                className: 'bg-gray-700/50 border border-gray-600 rounded-md text-white min-h-[38px] focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-base flex items-center'
                             },
                             input: {
-                                className: 'text-white bg-transparent px-3 h-full w-full text-sm flex items-center'
+                                className: 'text-white bg-transparent px-3 h-full w-full text-base flex items-center'
                             },
                             trigger: {
                                 className: 'text-gray-400 hover:text-white w-8 h-8 flex items-center justify-center'
                             },
                             panel: {
-                                className: 'bg-gray-800/95 backdrop-blur-sm border border-gray-700/50 rounded-xl shadow-xl mt-1 z-50'
+                                className: 'bg-slate-900 border border-slate-800 rounded-lg  mt-1 z-50'
                             },
                             wrapper: {
                                 className: 'max-h-48 overflow-y-auto'
                             },
                             item: {
-                                className: 'text-white hover:bg-gray-700/50 px-3 py-2 cursor-pointer transition-colors border-none text-sm'
+                                className: 'text-white hover:bg-gray-700/50 px-3 py-2 cursor-pointer transition-colors border-none text-base'
                             }
                         }}
                     />
 
                     {/* Export Button */}
-                    <button className="inline-flex items-center justify-center px-3 py-2 border border-gray-600 rounded-md text-sm font-medium text-gray-300 bg-gray-700/50 hover:bg-gray-600/50 transition-colors">
+                    <button className="inline-flex items-center justify-center px-3 py-2 border border-gray-600 rounded-md text-base font-medium text-gray-300 bg-gray-700/50 hover:bg-gray-600/50 transition-colors">
                         <Download className="h-4 w-4 mr-2" />
                         Ekspor Data
                     </button>
@@ -398,13 +398,13 @@ const AdminAnalytics = () => {
                     suffix="%"
                 />
             </div>            {/* Activity Chart */}
-            <div className="bg-gray-800/50 backdrop-blur-sm rounded-xl shadow-lg border border-gray-700/50 overflow-hidden">
-                <div className="p-6 border-b border-gray-700/50">
+            <div className="bg-slate-900 rounded-lg  border border-slate-800 overflow-hidden">
+                <div className="p-6 border-b border-slate-800">
                     <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-                        <h3 className="text-xl font-semibold text-white">Ikhtisar Aktivitas</h3>
+                        <h3 className="text-xl font-medium text-white">Ikhtisar Aktivitas</h3>
                         <div className="flex items-center text-gray-400">
                             <Calendar className="h-5 w-5 mr-2 flex-shrink-0" />
-                            <span className="text-sm">Aktivitas harian selama 7 hari terakhir</span>
+                            <span className="text-base">Aktivitas harian selama 7 hari terakhir</span>
                         </div>
                     </div>
                 </div>
@@ -412,14 +412,14 @@ const AdminAnalytics = () => {
             </div>            {/* Content and Users Grid */}
             <div className="grid grid-cols-1 xl:grid-cols-2 gap-6">
                 {/* Top Content */}
-                <div className="bg-gray-800/50 backdrop-blur-sm rounded-xl shadow-lg border border-gray-700/50">
-                    <div className="p-6 border-b border-gray-700/50">
-                        <h3 className="text-xl font-semibold text-white flex items-center gap-2">
+                <div className="bg-slate-900 rounded-lg  border border-slate-800">
+                    <div className="p-6 border-b border-slate-800">
+                        <h3 className="text-xl font-medium text-white flex items-center gap-2">
                             <Download className="h-5 w-5 text-blue-400 flex-shrink-0" />
                             <span>Catatan Paling Banyak Diunduh</span>
                         </h3>
                         {searchQuery && (
-                            <p className="text-sm text-gray-400 mt-1">
+                            <p className="text-base text-gray-400 mt-1">
                                 {filteredContent.length} hasil untuk "{searchQuery}"
                             </p>
                         )}
@@ -430,12 +430,12 @@ const AdminAnalytics = () => {
                                 <div key={item.id} className="flex items-center justify-between p-4 bg-gray-700/30 rounded-lg hover:bg-gray-700/50 transition-all duration-200">
                                     <div className="flex-1 min-w-0">
                                         <div className="flex items-center gap-3">
-                                            <div className="w-8 h-8 bg-gradient-to-br from-blue-600 to-purple-600 rounded-lg flex items-center justify-center text-white font-bold text-sm flex-shrink-0">
+                                            <div className="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center text-white font-medium text-base flex-shrink-0">
                                                 {index + 1}
                                             </div>
                                             <div className="min-w-0 flex-1">
                                                 <p className="font-medium text-white text-base truncate">{item.title}</p>
-                                                <p className="text-sm text-gray-400 truncate">
+                                                <p className="text-base text-gray-400 truncate">
                                                     by {item.author} • {item.subject}
                                                 </p>
                                             </div>
@@ -444,11 +444,11 @@ const AdminAnalytics = () => {
                                     <div className="flex items-center gap-4 flex-shrink-0 ml-2">
                                         <div className="flex items-center gap-1 text-yellow-400">
                                             <Star className="h-4 w-4 fill-current" />
-                                            <span className="text-sm font-medium">{item.rating}</span>
+                                            <span className="text-base font-medium">{item.rating}</span>
                                         </div>
                                         <div className="text-right">
-                                            <p className="font-semibold text-white text-base">{item.downloads}</p>
-                                            <p className="text-xs text-gray-400">unduhan</p>
+                                            <p className="font-medium text-white text-base">{item.downloads}</p>
+                                            <p className="text-base text-gray-400">unduhan</p>
                                         </div>
                                     </div>
                                 </div>
@@ -456,14 +456,14 @@ const AdminAnalytics = () => {
                         </div>
                     </div>
                 </div>                {/* Top Contributors */}
-                <div className="bg-gray-800/50 backdrop-blur-sm rounded-xl shadow-lg border border-gray-700/50">
-                    <div className="p-6 border-b border-gray-700/50">
-                        <h3 className="text-xl font-semibold text-white flex items-center gap-2">
+                <div className="bg-slate-900 rounded-lg  border border-slate-800">
+                    <div className="p-6 border-b border-slate-800">
+                        <h3 className="text-xl font-medium text-white flex items-center gap-2">
                             <Award className="h-5 w-5 text-yellow-400 flex-shrink-0" />
                             <span>Kontributor Teratas</span>
                         </h3>
                         {searchQuery && (
-                            <p className="text-sm text-gray-400 mt-1">
+                            <p className="text-base text-gray-400 mt-1">
                                 {filteredUsers.length} hasil untuk "{searchQuery}"
                             </p>
                         )}
@@ -473,24 +473,24 @@ const AdminAnalytics = () => {
                             {(searchQuery ? filteredUsers : topUsers).slice(0, 4).map((user, index) => (
                                 <div key={user.id} className="flex items-center justify-between p-4 bg-gray-700/30 rounded-lg hover:bg-gray-700/50 transition-all duration-200">
                                     <div className="flex items-center gap-4 min-w-0 flex-1">
-                                        <div className="w-10 h-10 bg-gradient-to-br from-green-600 to-blue-600 rounded-full flex items-center justify-center text-white font-bold text-sm flex-shrink-0">
+                                        <div className="w-10 h-10 bg-emerald-600 rounded-full flex items-center justify-center text-white font-medium text-base flex-shrink-0">
                                             {index + 1}
                                         </div>
                                         <div className="w-10 h-10 bg-gray-600 rounded-full flex items-center justify-center flex-shrink-0">
-                                            <span className="text-sm font-medium text-white">
+                                            <span className="text-base font-medium text-white">
                                                 {user.name.split(' ').map(n => n[0]).join('')}
                                             </span>
                                         </div>
                                         <div className="min-w-0 flex-1">
                                             <p className="font-medium text-white text-base truncate">{user.name}</p>
-                                            <p className="text-sm text-gray-400 truncate">
+                                            <p className="text-base text-gray-400 truncate">
                                                 {user.notes} catatan • {user.posts} postingan
                                             </p>
                                         </div>
                                     </div>
                                     <div className="text-right flex-shrink-0 ml-2">
-                                        <p className="font-semibold text-white text-base">{user.points.toLocaleString()}</p>
-                                        <p className="text-xs text-gray-400">poin</p>
+                                        <p className="font-medium text-white text-base">{user.points.toLocaleString()}</p>
+                                        <p className="text-base text-gray-400">poin</p>
                                     </div>
                                 </div>
                             ))}
@@ -498,23 +498,23 @@ const AdminAnalytics = () => {
                     </div>
                 </div>
             </div>            {/* Subject Distribution */}
-            <div className="bg-gray-800/50 backdrop-blur-sm rounded-xl shadow-lg border border-gray-700/50">
-                <div className="p-6 border-b border-gray-700/50">
-                    <h3 className="text-xl font-semibold text-white">Konten berdasarkan Mata Pelajaran</h3>
-                    <p className="text-sm text-gray-400 mt-1">Distribusi catatan di berbagai mata pelajaran</p>
+            <div className="bg-slate-900 rounded-lg  border border-slate-800">
+                <div className="p-6 border-b border-slate-800">
+                    <h3 className="text-xl font-medium text-white">Konten berdasarkan Mata Pelajaran</h3>
+                    <p className="text-base text-gray-400 mt-1">Distribusi catatan di berbagai mata pelajaran</p>
                 </div>
                 <div className="p-6">
                     <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-6">
                         {subjectData.map((item, index) => (
                             <div key={index} className="text-center group">
-                                <div className={`w-16 h-16 ${item.color} rounded-xl mx-auto mb-3 flex items-center justify-center shadow-lg group-hover:scale-105 transition-transform duration-200`}>
-                                    <span className="text-white font-bold text-lg">
+                                <div className={`w-16 h-16 ${item.color} rounded-lg mx-auto mb-3 flex items-center justify-center  group-hover:scale-105 transition-transform duration-200`}>
+                                    <span className="text-white font-medium text-lg">
                                         {item.notes.toString().slice(0, 1)}
                                     </span>
                                 </div>
-                                <p className="font-medium text-white text-sm leading-tight">{item.subject}</p>
-                                <p className="text-xs text-gray-400 mt-1">{item.notes} catatan</p>
-                                <p className="text-xs text-gray-500">{item.posts} postingan</p>
+                                <p className="font-medium text-white text-base leading-tight">{item.subject}</p>
+                                <p className="text-base text-gray-400 mt-1">{item.notes} catatan</p>
+                                <p className="text-base text-gray-500">{item.posts} postingan</p>
                             </div>
                         ))}
                     </div>

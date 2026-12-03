@@ -1,13 +1,13 @@
 import { useState } from 'react';
 import {
-    Settings,
-    Shield,
-    Bell,
-    Mail,
-    Globe,
-    Database,
-    Check
-} from 'lucide-react';
+    SettingsIcon as Settings,
+    ShieldIcon as Shield,
+    BellIcon as Bell,
+    LetterIcon as Mail,
+    GlobalIcon as Globe,
+    DatabaseIcon as Database,
+    CheckIcon as Check
+} from '@solar-icons/react/linear';
 import { showSuccessToast } from '@utils/toastUtils';
 
 const AdminSettings = () => {
@@ -71,7 +71,7 @@ const AdminSettings = () => {
             <h3 className="text-lg font-medium text-white mb-4">Pengaturan Platform</h3>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div>
-                    <label className="block text-sm font-medium text-gray-300 mb-2">
+                    <label className="block text-base font-medium text-gray-300 mb-2">
                         Nama Situs
                     </label>
                     <input
@@ -83,7 +83,7 @@ const AdminSettings = () => {
                 </div>
 
                 <div>
-                    <label className="block text-sm font-medium text-gray-300 mb-2">
+                    <label className="block text-base font-medium text-gray-300 mb-2">
                         Ukuran File Maksimal (MB)
                     </label>
                     <input
@@ -94,7 +94,7 @@ const AdminSettings = () => {
                     />
                 </div>
             </div>                <div className="mt-6">
-                <label className="block text-sm font-medium text-gray-300 mb-2">
+                <label className="block text-base font-medium text-gray-300 mb-2">
                     Deskripsi Situs
                 </label>
                 <textarea
@@ -107,10 +107,10 @@ const AdminSettings = () => {
         </div>            <div>
                 <h3 className="text-lg font-medium text-white mb-4">Kontrol Sistem</h3>
                 <div className="space-y-4">
-                    <div className="flex items-center justify-between p-4 bg-gray-800/30 rounded-lg border border-gray-700/50">
+                    <div className="flex items-center justify-between p-4 bg-gray-800/30 rounded-lg border border-slate-800">
                         <div>
-                            <h4 className="text-sm font-medium text-white">Mode Pemeliharaan</h4>
-                            <p className="text-sm text-gray-400">Nonaktifkan platform sementara untuk pemeliharaan</p>
+                            <h4 className="text-base font-medium text-white">Mode Pemeliharaan</h4>
+                            <p className="text-base text-gray-400">Nonaktifkan platform sementara untuk pemeliharaan</p>
                         </div>
                         <label className="relative inline-flex items-center cursor-pointer">
                             <input
@@ -121,10 +121,10 @@ const AdminSettings = () => {
                             />
                             <div className="w-11 h-6 bg-gray-600 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300/20 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
                         </label>
-                    </div>                    <div className="flex items-center justify-between p-4 bg-gray-800/30 rounded-lg border border-gray-700/50">
+                    </div>                    <div className="flex items-center justify-between p-4 bg-gray-800/30 rounded-lg border border-slate-800">
                         <div>
-                            <h4 className="text-sm font-medium text-white">Pendaftaran Pengguna</h4>
-                            <p className="text-sm text-gray-400">Izinkan pengguna baru untuk mendaftar</p>
+                            <h4 className="text-base font-medium text-white">Pendaftaran Pengguna</h4>
+                            <p className="text-base text-gray-400">Izinkan pengguna baru untuk mendaftar</p>
                         </div>
                         <label className="relative inline-flex items-center cursor-pointer">
                             <input
@@ -142,10 +142,10 @@ const AdminSettings = () => {
         <div className="space-y-6">            <div>
             <h3 className="text-lg font-medium text-white mb-4">Pengaturan Autentikasi</h3>
             <div className="space-y-4">
-                <div className="flex items-center justify-between p-4 bg-gray-800/30 rounded-lg border border-gray-700/50">
+                <div className="flex items-center justify-between p-4 bg-gray-800/30 rounded-lg border border-slate-800">
                     <div>
-                        <h4 className="text-sm font-medium text-white">Verifikasi Email Diperlukan</h4>
-                        <p className="text-sm text-gray-400">Wajibkan pengguna untuk memverifikasi alamat email mereka</p>
+                        <h4 className="text-base font-medium text-white">Verifikasi Email Diperlukan</h4>
+                        <p className="text-base text-gray-400">Wajibkan pengguna untuk memverifikasi alamat email mereka</p>
                     </div>
                     <label className="relative inline-flex items-center cursor-pointer">
                         <input
@@ -159,7 +159,7 @@ const AdminSettings = () => {
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">                        <div>
-                    <label className="block text-sm font-medium text-gray-300 mb-2">
+                    <label className="block text-base font-medium text-gray-300 mb-2">
                         Panjang Password Minimum
                     </label>
                     <input
@@ -171,7 +171,7 @@ const AdminSettings = () => {
                 </div>
 
                     <div>
-                        <label className="block text-sm font-medium text-gray-300 mb-2">
+                        <label className="block text-base font-medium text-gray-300 mb-2">
                             Batas Waktu Sesi (jam)
                         </label>
                         <input
@@ -187,7 +187,7 @@ const AdminSettings = () => {
                 <h3 className="text-lg font-medium text-white mb-4">Kontrol Akses</h3>
                 <div className="space-y-4">
                     <div>
-                        <label className="block text-sm font-medium text-gray-300 mb-2">
+                        <label className="block text-base font-medium text-gray-300 mb-2">
                             Maksimal Percobaan Login
                         </label>
                         <input
@@ -199,7 +199,7 @@ const AdminSettings = () => {
                     </div>
 
                     <div>
-                        <label className="block text-sm font-medium text-gray-300 mb-2">
+                        <label className="block text-base font-medium text-gray-300 mb-2">
                             Daftar Putih IP (dipisahkan koma)
                         </label>
                         <textarea
@@ -226,10 +226,10 @@ const AdminSettings = () => {
                     { key: 'systemAlerts', label: 'Peringatan Sistem', description: 'Beri tahu tentang kesalahan dan peringatan sistem' },
                     { key: 'weeklyReports', label: 'Laporan Mingguan', description: 'Kirim statistik platform mingguan' }
                 ].map((notification) => (
-                    <div key={notification.key} className="flex items-center justify-between p-4 bg-gray-800/30 rounded-lg border border-gray-700/50">
+                    <div key={notification.key} className="flex items-center justify-between p-4 bg-gray-800/30 rounded-lg border border-slate-800">
                         <div>
-                            <h4 className="text-sm font-medium text-white">{notification.label}</h4>
-                            <p className="text-sm text-gray-400">{notification.description}</p>
+                            <h4 className="text-base font-medium text-white">{notification.label}</h4>
+                            <p className="text-base text-gray-400">{notification.description}</p>
                         </div>
                         <label className="relative inline-flex items-center cursor-pointer">
                             <input
@@ -250,7 +250,7 @@ const AdminSettings = () => {
             <div>
                 <h3 className="text-lg font-medium text-white mb-4">Konfigurasi SMTP</h3>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <div>                        <label className="block text-sm font-medium text-gray-300 mb-2">
+                    <div>                        <label className="block text-base font-medium text-gray-300 mb-2">
                         Server SMTP
                     </label>
                         <input
@@ -262,7 +262,7 @@ const AdminSettings = () => {
                     </div>
 
                     <div>
-                        <label className="block text-sm font-medium text-gray-300 mb-2">
+                        <label className="block text-base font-medium text-gray-300 mb-2">
                             SMTP Port
                         </label>
                         <input
@@ -274,7 +274,7 @@ const AdminSettings = () => {
                     </div>
 
                     <div>
-                        <label className="block text-sm font-medium text-gray-300 mb-2">
+                        <label className="block text-base font-medium text-gray-300 mb-2">
                             Username
                         </label>
                         <input
@@ -286,7 +286,7 @@ const AdminSettings = () => {
                     </div>
 
                     <div>
-                        <label className="block text-sm font-medium text-gray-300 mb-2">
+                        <label className="block text-base font-medium text-gray-300 mb-2">
                             Password
                         </label>
                         <input
@@ -297,7 +297,7 @@ const AdminSettings = () => {
                         />
                     </div>
 
-                    <div>                        <label className="block text-sm font-medium text-gray-300 mb-2">
+                    <div>                        <label className="block text-base font-medium text-gray-300 mb-2">
                         Email Pengirim
                     </label>
                         <input
@@ -308,7 +308,7 @@ const AdminSettings = () => {
                         />
                     </div>
 
-                    <div>                        <label className="block text-sm font-medium text-gray-300 mb-2">
+                    <div>                        <label className="block text-base font-medium text-gray-300 mb-2">
                         Nama Pengirim
                     </label>
                         <input
@@ -321,7 +321,7 @@ const AdminSettings = () => {
                 </div>
             </div>
 
-            <div className="border-t border-gray-700/50 pt-6">                <button className="inline-flex items-center px-4 py-2 border border-gray-600 rounded-lg shadow-sm text-sm font-medium text-gray-300 bg-gray-700/50 hover:bg-gray-600/50 transition-colors">
+            <div className="border-t border-slate-800 pt-6">                <button className="inline-flex items-center px-4 py-2 border border-gray-600 rounded-lg  text-base font-medium text-gray-300 bg-gray-700/50 hover:bg-gray-600/50 transition-colors">
                 Tes Konfigurasi Email
             </button>
             </div>
@@ -347,9 +347,9 @@ const AdminSettings = () => {
         <div className="space-y-6">
             {/* Header */}
             <div className="md:flex md:items-center md:justify-between">
-                <div className="min-w-0 flex-1">                    <h2 className="text-2xl font-bold leading-7 text-white sm:truncate sm:text-3xl sm:tracking-tight">
+                <div className="min-w-0 flex-1">                    <h2 className="text-2xl font-medium leading-7 text-white sm:truncate sm:text-3xl sm:tracking-tight">
                     Pengaturan Sistem
-                </h2>                    <p className="mt-1 text-sm text-gray-400">
+                </h2>                    <p className="mt-1 text-base text-gray-400">
                         Konfigurasi pengaturan dan preferensi platform.
                     </p>
                 </div>
@@ -362,7 +362,7 @@ const AdminSettings = () => {
                         {tabs.map((tab) => (
                             <button
                                 key={tab.id}
-                                onClick={() => setActiveTab(tab.id)} className={`w-full flex items-center px-3 py-2 text-sm font-medium rounded-md ${activeTab === tab.id
+                                onClick={() => setActiveTab(tab.id)} className={`w-full flex items-center px-3 py-2 text-base font-medium rounded-md ${activeTab === tab.id
                                     ? 'bg-blue-900/50 text-blue-400 border-r-2 border-blue-400'
                                     : 'text-gray-400 hover:bg-gray-700/50 hover:text-gray-300'
                                     }`}
@@ -375,21 +375,21 @@ const AdminSettings = () => {
                 </div>
 
                 {/* Main Content */}
-                <div className="lg:col-span-3">                    <div className="bg-gray-800/50 backdrop-blur-sm shadow-lg rounded-xl border border-gray-700/50">
-                    <div className="px-6 py-4 border-b border-gray-700/50">                        <h3 className="text-lg font-medium text-white">
+                <div className="lg:col-span-3">                    <div className="bg-slate-900  rounded-lg border border-slate-800">
+                    <div className="px-6 py-4 border-b border-slate-800">                        <h3 className="text-lg font-medium text-white">
                         Pengaturan {tabs.find(tab => tab.id === activeTab)?.name}
                     </h3>
                     </div>
                     <div className="px-6 py-6">
                         {renderTabContent()}
                     </div>
-                    <div className="px-6 py-4 bg-gray-700/30 border-t border-gray-700/50 rounded-b-xl">
-                        <div className="flex justify-between items-center">                            <p className="text-sm text-gray-400">
+                    <div className="px-6 py-4 bg-gray-700/30 border-t border-slate-800 rounded-b-xl">
+                        <div className="flex justify-between items-center">                            <p className="text-base text-gray-400">
                             Perubahan disimpan otomatis saat Anda memodifikasi pengaturan.
                         </p>
                             <button
                                 onClick={handleSave}
-                                className={`inline-flex items-center px-4 py-2 rounded-md text-sm font-medium transition-colors ${saved
+                                className={`inline-flex items-center px-4 py-2 rounded-md text-base font-medium transition-colors ${saved
                                     ? 'bg-green-600 text-white'
                                     : 'bg-blue-600 text-white hover:bg-blue-700'
                                     }`}

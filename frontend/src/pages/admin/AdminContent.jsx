@@ -1,27 +1,27 @@
 import { useState, useEffect } from 'react';
 import { useLocation } from 'react-router';
 import {
-    FileText,
-    MessageSquare,
-    Eye,
-    Check,
-    X,
-    AlertTriangle,
-    Filter,
-    Search
-} from 'lucide-react';
+    DocumentTextIcon as FileText,
+    ChatRoundIcon as MessageSquare,
+    EyeIcon as Eye,
+    CheckIcon as Check,
+    CloseIcon as X,
+    DangerTriangleIcon as AlertTriangle,
+    FilterIcon as Filter,
+    MagnifierIcon as Search
+} from '@solar-icons/react/linear';
 import { Dropdown } from 'primereact/dropdown';
 
 /*
 STANDARD DROPDOWN STYLING PATTERN (AdminAnalytics Style):
-- itemTemplate with: "flex items-center py-1 text-white rounded-lg transition-colors text-sm"
-- valueTemplate with: "flex items-center text-white text-sm"
-- pt.root: "bg-gray-700/50 border border-gray-600 rounded-md text-white min-h-[38px] focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-sm flex items-center"
-- pt.input: "text-white bg-transparent px-3 h-full w-full text-sm flex items-center"
+- itemTemplate with: "flex items-center py-1 text-white rounded-lg transition-colors text-base"
+- valueTemplate with: "flex items-center text-white text-base"
+- pt.root: "bg-gray-700/50 border border-gray-600 rounded-md text-white min-h-[38px] focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-base flex items-center"
+- pt.input: "text-white bg-transparent px-3 h-full w-full text-base flex items-center"
 - pt.trigger: "text-gray-400 hover:text-white w-8 h-8 flex items-center justify-center"
-- pt.panel: "bg-gray-800/95 backdrop-blur-sm border border-gray-700/50 rounded-xl shadow-xl mt-1 z-50"
+- pt.panel: "bg-slate-900 border border-slate-800 rounded-lg  mt-1 z-50"
 - pt.wrapper: "max-h-48 overflow-y-auto"
-- pt.item: "text-white hover:bg-gray-700/50 px-3 py-2 cursor-pointer transition-colors border-none text-sm"
+- pt.item: "text-white hover:bg-gray-700/50 px-3 py-2 cursor-pointer transition-colors border-none text-base"
 */
 
 const AdminContent = () => {
@@ -204,35 +204,35 @@ const AdminContent = () => {
         <div className="space-y-6">
             {/* Header */}
             <div className="md:flex md:items-center md:justify-between">
-                <div className="min-w-0 flex-1">                    <h2 className="text-2xl font-bold leading-7 text-white sm:truncate sm:text-3xl sm:tracking-tight">
+                <div className="min-w-0 flex-1">                    <h2 className="text-2xl font-medium leading-7 text-white sm:truncate sm:text-3xl sm:tracking-tight">
                     Manajemen Konten
                 </h2>
-                    <p className="mt-1 text-sm text-gray-400">
+                    <p className="mt-1 text-base text-gray-400">
                         Tinjau dan moderasi konten yang dibuat pengguna.
                     </p>
                 </div>
             </div>            {/* Tabs */}
-            <div className="border-b border-gray-700/50">
+            <div className="border-b border-slate-800">
                 <nav className="-mb-px flex space-x-8">
                     {tabs.map((tab) => (
                         <button
                             key={tab.id}
                             onClick={() => setActiveTab(tab.id)}
-                            className={`flex items-center py-2 px-1 border-b-2 font-medium text-sm ${activeTab === tab.id
+                            className={`flex items-center py-2 px-1 border-b-2 font-medium text-base ${activeTab === tab.id
                                 ? 'border-blue-400 text-blue-400'
                                 : 'border-transparent text-gray-400 hover:text-gray-300 hover:border-gray-500'
                                 }`}
                         >
                             <tab.icon className="h-5 w-5 mr-2" />
                             {tab.name}
-                            <span className="ml-2 bg-gray-700/50 text-gray-300 py-0.5 px-2 rounded-full text-xs">
+                            <span className="ml-2 bg-gray-700/50 text-gray-300 py-0.5 px-2 rounded-full text-base">
                                 {tab.count}
                             </span>
                         </button>
                     ))}
                 </nav>
             </div>            {/* Filters */}
-            <div className="bg-gray-800/50 backdrop-blur-sm p-6 rounded-xl shadow-lg border border-gray-700/50">
+            <div className="">
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                     {/* Search */}                    <div className="relative">
                         <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-gray-400" />                        <input
@@ -240,7 +240,7 @@ const AdminContent = () => {
                             placeholder={`Cari ${activeTab === 'notes' ? 'catatan' : 'post'}...`}
                             value={searchTerm}
                             onChange={(e) => setSearchTerm(e.target.value)}
-                            className="w-full pl-10 pr-3 py-2 border border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 bg-gray-700/50 text-white text-sm placeholder-gray-400 truncate"
+                            className="w-full pl-10 pr-3 py-2 border border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 bg-gray-700/50 text-white text-base placeholder-gray-400 truncate"
                         />
                     </div>                    {/* Status Filter */}
                     <Dropdown
@@ -250,67 +250,67 @@ const AdminContent = () => {
                         placeholder="Pilih Status"
                         className="w-full"
                         itemTemplate={(option) => (
-                            <div className="flex items-center py-1 text-white rounded-lg transition-colors text-sm">
+                            <div className="flex items-center py-1 text-white rounded-lg transition-colors text-base">
                                 {option.label}
                             </div>
                         )}
                         valueTemplate={(option) => (
-                            <div className="flex items-center text-white text-sm truncate">
+                            <div className="flex items-center text-white text-base truncate">
                                 {option ? option.label : 'Pilih Status'}
                             </div>
                         )} pt={{
                             root: {
-                                className: 'bg-gray-700/50 border border-gray-600 rounded-md text-white min-h-[38px] focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-sm flex items-center'
+                                className: 'bg-gray-700/50 border border-gray-600 rounded-md text-white min-h-[38px] focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-base flex items-center'
                             },
                             input: {
-                                className: 'text-white bg-transparent px-3 h-full w-full text-sm flex items-center truncate'
+                                className: 'text-white bg-transparent px-3 h-full w-full text-base flex items-center truncate'
                             },
                             trigger: {
                                 className: 'text-gray-400 hover:text-white w-8 h-8 flex items-center justify-center'
                             },
                             panel: {
-                                className: 'bg-gray-800/95 backdrop-blur-sm border border-gray-700/50 rounded-xl shadow-xl mt-1 z-50'
+                                className: 'bg-slate-900 border border-slate-800 rounded-lg  mt-1 z-50'
                             },
                             wrapper: {
                                 className: 'max-h-48 overflow-y-auto'
                             },
                             item: {
-                                className: 'text-white hover:bg-gray-700/50 px-3 py-2 cursor-pointer transition-colors border-none text-sm'
+                                className: 'text-white hover:bg-gray-700/50 px-3 py-2 cursor-pointer transition-colors border-none text-base'
                             }
                         }}
                     />
 
                     {/* Quick Actions */}
-                    <div className="flex space-x-2">                        <button className="inline-flex items-center px-3 py-2 border border-gray-600 rounded-lg text-sm font-medium text-gray-300 bg-gray-700/50 hover:bg-gray-600/50 transition-colors">
+                    <div className="flex space-x-2">                        <button className="inline-flex items-center px-3 py-2 border border-gray-600 rounded-lg text-base font-medium text-gray-300 bg-gray-700/50 hover:bg-gray-600/50 transition-colors">
                         <Filter className="h-4.5 w-4.5 mr-2" />
                         Aksi Massal
                     </button>
                     </div>
                 </div>
             </div>            {/* Content Table */}
-            <div className="bg-gray-800/50 backdrop-blur-sm shadow-lg rounded-xl overflow-hidden border border-gray-700/50">
+            <div className="bg-slate-900  rounded-lg overflow-hidden border border-slate-800">
                 <div className="admin-table-container overflow-x-auto">
                     <table className="min-w-full divide-y divide-gray-700/50">                        <thead className="bg-gray-900/50">
                         <tr>
-                            <th className="px-4 md:px-6 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">
+                            <th className="px-4 md:px-6 py-3 text-left text-base font-medium text-gray-400 ">
                                 <input type="checkbox" className="rounded border-gray-600 bg-gray-700 text-blue-600 focus:ring-blue-500" />
                             </th>
-                            <th className="px-4 md:px-6 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">
+                            <th className="px-4 md:px-6 py-3 text-left text-base font-medium text-gray-400 ">
                                 {activeTab === 'notes' ? 'Catatan' : 'Post'}
                             </th>
-                            <th className="px-4 md:px-6 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">
+                            <th className="px-4 md:px-6 py-3 text-left text-base font-medium text-gray-400 ">
                                 Penulis
                             </th>
-                            <th className="px-4 md:px-6 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider hidden-mobile">
+                            <th className="px-4 md:px-6 py-3 text-left text-base font-medium text-gray-400  hidden-mobile">
                                 {activeTab === 'notes' ? 'Mata Pelajaran' : 'Kategori'}
                             </th>
-                            <th className="px-4 md:px-6 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">
+                            <th className="px-4 md:px-6 py-3 text-left text-base font-medium text-gray-400 ">
                                 Status
                             </th>
-                            <th className="px-4 md:px-6 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider hidden-mobile">
+                            <th className="px-4 md:px-6 py-3 text-left text-base font-medium text-gray-400  hidden-mobile">
                                 Statistik
                             </th>
-                            <th className="px-4 md:px-6 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider hidden-mobile">
+                            <th className="px-4 md:px-6 py-3 text-left text-base font-medium text-gray-400  hidden-mobile">
                                 Tanggal
                             </th>
                             <th className="relative px-4 md:px-6 py-3">
@@ -324,34 +324,34 @@ const AdminContent = () => {
                                         <input type="checkbox" className="rounded border-gray-600 bg-gray-700 text-blue-600 focus:ring-blue-500" />
                                     </td>
                                     <td className="px-4 md:px-6 py-4" data-label={activeTab === 'notes' ? 'Catatan' : 'Post'}>
-                                        <div className="text-sm font-medium text-white">
+                                        <div className="text-base font-medium text-white">
                                             {item.title}
                                         </div>
                                         {activeTab === 'notes' && item.size && (
-                                            <div className="text-sm text-gray-400">
+                                            <div className="text-base text-gray-400">
                                                 {item.size}
                                             </div>
                                         )}
                                     </td>
-                                    <td className="px-4 md:px-6 py-4 whitespace-nowrap text-sm text-gray-300" data-label="Penulis">
+                                    <td className="px-4 md:px-6 py-4 whitespace-nowrap text-base text-gray-300" data-label="Penulis">
                                         {item.author}
                                     </td>
-                                    <td className="px-4 md:px-6 py-4 whitespace-nowrap text-sm text-gray-300 hidden-mobile" data-label={activeTab === 'notes' ? 'Mata Pelajaran' : 'Kategori'}>
+                                    <td className="px-4 md:px-6 py-4 whitespace-nowrap text-base text-gray-300 hidden-mobile" data-label={activeTab === 'notes' ? 'Mata Pelajaran' : 'Kategori'}>
                                         {activeTab === 'notes' ? item.subject : item.category}
                                     </td>
                                     <td className="px-4 md:px-6 py-4 whitespace-nowrap" data-label="Status">
-                                        <span className={`inline-flex px-2 py-1 text-xs font-semibold rounded-full ${getStatusColor(item.status)}`}>
+                                        <span className={`inline-flex px-2 py-1 text-base font-medium rounded-full ${getStatusColor(item.status)}`}>
                                             {item.status}
                                         </span>
 
                                         {item.reports > 0 && (
-                                            <span className="ml-2 inline-flex items-center px-2 py-1 translate-y-0.5 text-xs font-medium bg-red-900/50 text-red-300 rounded-full border border-red-600/30">
+                                            <span className="ml-2 inline-flex items-center px-2 py-1 translate-y-0.5 text-base font-medium bg-red-900/50 text-red-300 rounded-md">
                                                 <AlertTriangle className="h-3 w-3 mr-1" />
                                                 {item.reports}
                                             </span>
                                         )}
                                     </td>
-                                    <td className="px-4 md:px-6 py-4 whitespace-nowrap text-sm text-gray-300 hidden-mobile" data-label="Statistik">
+                                    <td className="px-4 md:px-6 py-4 whitespace-nowrap text-base text-gray-300 hidden-mobile" data-label="Statistik">
                                         {activeTab === 'notes' ? (
                                             <div>
                                                 <div>{item.downloads} unduhan</div>
@@ -363,10 +363,10 @@ const AdminContent = () => {
                                             </div>
                                         )}
                                     </td>
-                                    <td className="px-4 md:px-6 py-4 whitespace-nowrap text-sm text-gray-300 hidden-mobile" data-label="Tanggal">
+                                    <td className="px-4 md:px-6 py-4 whitespace-nowrap text-base text-gray-300 hidden-mobile" data-label="Tanggal">
                                         {activeTab === 'notes' ? item.uploadDate : item.postDate}
                                     </td>
-                                    <td className="px-4 md:px-6 py-4 whitespace-nowrap text-right text-sm font-medium" data-label="Actions">
+                                    <td className="px-4 md:px-6 py-4 whitespace-nowrap text-right text-base font-medium" data-label="Actions">
                                         <ContentActions item={item} type={activeTab} />
                                     </td>
                                 </tr>
@@ -382,22 +382,22 @@ const AdminContent = () => {
                 )}
             </div>            {/* Summary Stats */}
             <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-                <div className="bg-gray-800/50 backdrop-blur-sm p-6 rounded-xl shadow-lg border border-gray-700/50">
+                <div className="bg-slate-900 p-6 rounded-lg  border border-slate-800">
                     <div className="flex items-center">
                         <div className="flex-shrink-0">                            <div className="w-8 h-8 bg-yellow-900/50 rounded-lg flex items-center justify-center border border-yellow-600/30">
                             <FileText className="h-5 w-5 text-yellow-400" />
                         </div>
                         </div>
                         <div className="ml-4">
-                            <p className="text-sm font-medium text-gray-400">Menunggu</p>
-                            <p className="text-2xl font-semibold text-white">
+                            <p className="text-base font-medium text-gray-400">Menunggu</p>
+                            <p className="text-2xl font-medium text-white">
                                 {[...notes, ...posts].filter(item => item.status === 'pending').length}
                             </p>
                         </div>
                     </div>
                 </div>
 
-                <div className="bg-gray-800/50 backdrop-blur-sm p-6 rounded-xl shadow-lg border border-gray-700/50">
+                <div className="bg-slate-900 p-6 rounded-lg  border border-slate-800">
                     <div className="flex items-center">
                         <div className="flex-shrink-0">
                             <div className="w-8 h-8 bg-green-900/50 rounded-lg flex items-center justify-center border border-green-600/30">
@@ -405,15 +405,15 @@ const AdminContent = () => {
                             </div>
                         </div>
                         <div className="ml-4">
-                            <p className="text-sm font-medium text-gray-400">Disetujui</p>
-                            <p className="text-2xl font-semibold text-white">
+                            <p className="text-base font-medium text-gray-400">Disetujui</p>
+                            <p className="text-2xl font-medium text-white">
                                 {[...notes, ...posts].filter(item => item.status === 'approved').length}
                             </p>
                         </div>
                     </div>
                 </div>
 
-                <div className="bg-gray-800/50 backdrop-blur-sm p-6 rounded-xl shadow-lg border border-gray-700/50">
+                <div className="bg-slate-900 p-6 rounded-lg  border border-slate-800">
                     <div className="flex items-center">
                         <div className="flex-shrink-0">
                             <div className="w-8 h-8 bg-red-900/50 rounded-lg flex items-center justify-center border border-red-600/30">
@@ -421,15 +421,15 @@ const AdminContent = () => {
                             </div>
                         </div>
                         <div className="ml-4">
-                            <p className="text-sm font-medium text-gray-400">Dibatalkan</p>
-                            <p className="text-2xl font-semibold text-white">
+                            <p className="text-base font-medium text-gray-400">Dibatalkan</p>
+                            <p className="text-2xl font-medium text-white">
                                 {[...notes, ...posts].filter(item => item.status === 'rejected').length}
                             </p>
                         </div>
                     </div>
                 </div>
 
-                <div className="bg-gray-800/50 backdrop-blur-sm p-6 rounded-xl shadow-lg border border-gray-700/50">
+                <div className="bg-slate-900 p-6 rounded-lg  border border-slate-800">
                     <div className="flex items-center">
                         <div className="flex-shrink-0">
                             <div className="w-8 h-8 bg-orange-900/50 rounded-lg flex items-center justify-center border border-orange-600/30">
@@ -437,8 +437,8 @@ const AdminContent = () => {
                             </div>
                         </div>
                         <div className="ml-4">
-                            <p className="text-sm font-medium text-gray-400">Dilaporkan</p>
-                            <p className="text-2xl font-semibold text-white">
+                            <p className="text-base font-medium text-gray-400">Dilaporkan</p>
+                            <p className="text-2xl font-medium text-white">
                                 {[...notes, ...posts].filter(item => item.reports > 0).length}
                             </p>
                         </div>

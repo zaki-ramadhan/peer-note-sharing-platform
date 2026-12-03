@@ -1,22 +1,22 @@
 import { useState, useEffect } from 'react';
 import {
-    Bell,
-    UserPlus,
-    FileText,
-    AlertTriangle,
-    Shield,
-    Settings,
-    CheckCircle,
-    Clock,
-    X,
-    Filter,
-    Search,
-    MoreVertical,
-    Calendar,
-    Check,
-    Trash2,
-    Mail
-} from 'lucide-react';
+    BellIcon as Bell,
+    UserPlusIcon as UserPlus,
+    DocumentTextIcon as FileText,
+    DangerTriangleIcon as AlertTriangle,
+    ShieldIcon as Shield,
+    SettingsIcon as Settings,
+    CheckCircleIcon as CheckCircle,
+    ClockCircleIcon as Clock,
+    CloseIcon as X,
+    FilterIcon as Filter,
+    MagnifierIcon as Search,
+    MenuDotsVerticalIcon as MoreVertical,
+    CalendarIcon as Calendar,
+    CheckIcon as Check,
+    TrashBinTrashIcon as Trash2,
+    LetterIcon as Mail
+} from '@solar-icons/react/linear';
 
 const AdminNotifications = () => {
     const [notifications, setNotifications] = useState([]);
@@ -286,9 +286,9 @@ const AdminNotifications = () => {
             {/* Header */}
             <div className="md:flex md:items-center md:justify-between">
                 <div className="min-w-0 flex-1">
-                    <h2 className="text-2xl font-bold leading-7 text-white sm:truncate sm:text-3xl sm:tracking-tight">
+                    <h2 className="text-2xl font-medium leading-7 text-white sm:truncate sm:text-3xl sm:tracking-tight">
                         Notifikasi Admin
-                    </h2>                    <div className="mt-2 flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-0 text-sm text-gray-400">
+                    </h2>                    <div className="mt-2 flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-0 text-base text-gray-400">
                         <div className="flex items-center">
                             <Bell className="mr-1.5 h-4 w-4 flex-shrink-0" />
                             <span className="truncate">
@@ -308,7 +308,7 @@ const AdminNotifications = () => {
                     {selectedNotifications.length > 0 && (
                         <button
                             onClick={deleteSelected}
-                            className="inline-flex items-center px-4 py-2 border border-red-600 rounded-xl text-sm font-medium text-red-400 bg-red-900/20 hover:bg-red-900/30 focus:ring-2 focus:ring-red-500 transition-all duration-200"
+                            className="inline-flex items-center px-4 py-2 border border-red-600 rounded-lg text-base font-medium text-red-400 bg-red-900/20 hover:bg-red-900/30 focus:ring-2 focus:ring-red-500 transition-all duration-200"
                         >
                             <Trash2 className="h-4 w-4 mr-2" />
                             Hapus Terpilih ({selectedNotifications.length})
@@ -320,7 +320,7 @@ const AdminNotifications = () => {
                                 setNotifications([]);
                                 setSelectedNotifications([]);
                             }}
-                            className="inline-flex items-center px-4 py-2 border border-red-600 rounded-xl text-sm font-medium text-red-400 bg-red-900/20 hover:bg-red-900/30 focus:ring-2 focus:ring-red-500 transition-all duration-200"
+                            className="inline-flex items-center px-4 py-2 border border-red-600 rounded-lg text-base font-medium text-red-400 bg-red-900/20 hover:bg-red-900/30 focus:ring-2 focus:ring-red-500 transition-all duration-200"
                         >
                             <Trash2 className="h-4 w-4 mr-2" />
                             Hapus Semua
@@ -329,7 +329,7 @@ const AdminNotifications = () => {
                     {unreadCount > 0 && (
                         <button
                             onClick={markAllAsRead}
-                            className="inline-flex items-center px-4 py-2 border border-blue-600 rounded-xl text-sm font-medium text-blue-400 bg-blue-900/20 hover:bg-blue-900/30 focus:ring-2 focus:ring-blue-500 transition-all duration-200"
+                            className="inline-flex items-center px-4 py-2 border border-blue-600 rounded-lg text-base font-medium text-blue-400 bg-blue-900/20 hover:bg-blue-900/30 focus:ring-2 focus:ring-blue-500 transition-all duration-200"
                         >
                             <Check className="h-4 w-4 mr-2" />
                             Tandai Semua Dibaca
@@ -339,11 +339,11 @@ const AdminNotifications = () => {
             </div>
 
             {/* Filters and Search */}
-            <div className="bg-gray-800/50 backdrop-blur-sm rounded-xl p-6 border border-gray-700/50">
+            <div className="">
                 <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
                     {/* Search */}
                     <div className="lg:col-span-1">
-                        <label className="block text-sm font-medium text-gray-300 mb-2">
+                        <label className="block text-base font-medium text-gray-300 mb-2">
                             Cari Notifikasi
                         </label>
                         <div className="relative">
@@ -353,14 +353,14 @@ const AdminNotifications = () => {
                                 placeholder="Cari judul atau pesan..."
                                 value={searchQuery}
                                 onChange={(e) => setSearchQuery(e.target.value)}
-                                className="pl-10 pr-4 py-2 w-full border border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-gray-700/50 text-white text-sm placeholder-gray-400"
+                                className="pl-10 pr-4 py-2 w-full border border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-gray-700/50 text-white text-base placeholder-gray-400"
                             />
                         </div>
                     </div>
 
                     {/* Filter */}
                     <div className="lg:col-span-2">
-                        <label className="block text-sm font-medium text-gray-300 mb-2">
+                        <label className="block text-base font-medium text-gray-300 mb-2">
                             Filter Notifikasi
                         </label>
                         <div className="flex flex-wrap gap-2">
@@ -368,13 +368,13 @@ const AdminNotifications = () => {
                                 <button
                                     key={option.id}
                                     onClick={() => setSelectedFilter(option.id)}
-                                    className={`inline-flex items-center px-3 py-2 rounded-lg text-xs font-medium transition-all duration-200 ${selectedFilter === option.id
+                                    className={`inline-flex items-center px-3 py-2 rounded-lg text-base font-medium transition-all duration-200 ${selectedFilter === option.id
                                         ? 'bg-blue-600 text-white'
                                         : 'bg-gray-700/50 text-gray-300 hover:bg-gray-600/50'
                                         }`}
                                 >
                                     {option.label}
-                                    <span className="ml-1.5 px-1.5 py-0.5 bg-white/20 rounded-full text-xs">
+                                    <span className="ml-1.5 px-1.5 py-0.5 bg-white/20 rounded-full text-base">
                                         {option.count}
                                     </span>
                                 </button>
@@ -385,9 +385,9 @@ const AdminNotifications = () => {
             </div>
 
             {/* Notifications List */}
-            <div className="bg-gray-800/50 backdrop-blur-sm shadow-lg rounded-xl border border-gray-700/50">
+            <div className="bg-slate-900  rounded-lg border border-slate-800">
                 {/* Table Header */}
-                <div className="px-6 py-4 border-b border-gray-700/50">
+                <div className="px-6 py-4 border-b border-slate-800">
                     <div className="flex items-center justify-between">
                         <div className="flex items-center space-x-3">
                             <input
@@ -396,11 +396,11 @@ const AdminNotifications = () => {
                                 onChange={handleSelectAll}
                                 className="rounded border-gray-600 bg-gray-700 text-blue-600 focus:ring-blue-500"
                             />
-                            <span className="text-sm font-medium text-gray-300">
+                            <span className="text-base font-medium text-gray-300">
                                 {filteredNotifications.length} notifikasi
                             </span>
                         </div>
-                        <div className="text-xs text-gray-400">
+                        <div className="text-base text-gray-400">
                             Menampilkan {filteredNotifications.length} dari {notifications.length}
                         </div>
                     </div>
@@ -445,11 +445,11 @@ const AdminNotifications = () => {
                                             <div className="flex items-start justify-between">
                                                 <div className="flex-1">
                                                     <div className="flex items-center space-x-2 mb-1">
-                                                        <h4 className={`text-sm font-medium ${!notification.isRead ? 'text-white' : 'text-gray-300'
+                                                        <h4 className={`text-base font-medium ${!notification.isRead ? 'text-white' : 'text-gray-300'
                                                             }`}>
                                                             {notification.title}
                                                         </h4>
-                                                        <span className={`inline-flex items-center px-2 py-1 rounded-full text-xs font-medium ${notification.priority === 'high'
+                                                        <span className={`inline-flex items-center px-2 py-1 rounded-full text-base font-medium ${notification.priority === 'high'
                                                             ? 'bg-red-900/50 text-red-300 border border-red-600/30'
                                                             : notification.priority === 'medium'
                                                                 ? 'bg-yellow-900/50 text-yellow-300 border border-yellow-600/30'
@@ -461,10 +461,10 @@ const AdminNotifications = () => {
                                                             <div className="w-2 h-2 bg-blue-500 rounded-full"></div>
                                                         )}
                                                     </div>
-                                                    <p className="text-xs text-gray-400 mb-2 line-clamp-2">
+                                                    <p className="text-base text-gray-400 mb-2 line-clamp-2">
                                                         {notification.message}
                                                     </p>
-                                                    <div className="flex items-center space-x-4 text-xs text-gray-500">
+                                                    <div className="flex items-center space-x-4 text-base text-gray-500">
                                                         <div className="flex items-center space-x-1">
                                                             <Clock className="h-3 w-3" />
                                                             <span>{formatTimeAgo(notification.timestamp)}</span>
@@ -510,7 +510,7 @@ const AdminNotifications = () => {
                                                     <a
                                                         href={notification.action}
                                                         onClick={() => markAsRead(notification.id)}
-                                                        className="inline-flex items-center text-xs text-blue-400 hover:text-blue-300 font-medium"
+                                                        className="inline-flex items-center text-base text-blue-400 hover:text-blue-300 font-medium"
                                                     >
                                                         Lihat Detail
                                                         <svg className="ml-1 h-3 w-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -530,25 +530,25 @@ const AdminNotifications = () => {
 
             {/* Footer Statistics */}
             {filteredNotifications.length > 0 && (
-                <div className="bg-gray-800/50 backdrop-blur-sm rounded-xl p-4 border border-gray-700/50">
+                <div className="bg-slate-900 rounded-lg p-4 border border-slate-800">
                     <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
                         <div>
-                            <div className="text-2xl font-bold text-white">{notifications.length}</div>
-                            <div className="text-xs text-gray-400">Total</div>
+                            <div className="text-2xl font-medium text-white">{notifications.length}</div>
+                            <div className="text-base text-gray-400">Total</div>
                         </div>
                         <div>
-                            <div className="text-2xl font-bold text-blue-400">{unreadCount}</div>
-                            <div className="text-xs text-gray-400">Belum Dibaca</div>
+                            <div className="text-2xl font-medium text-blue-400">{unreadCount}</div>
+                            <div className="text-base text-gray-400">Belum Dibaca</div>
                         </div>
                         <div>
-                            <div className="text-2xl font-bold text-red-400">{highPriorityCount}</div>
-                            <div className="text-xs text-gray-400">Prioritas Tinggi</div>
+                            <div className="text-2xl font-medium text-red-400">{highPriorityCount}</div>
+                            <div className="text-base text-gray-400">Prioritas Tinggi</div>
                         </div>
                         <div>
-                            <div className="text-2xl font-bold text-green-400">
+                            <div className="text-2xl font-medium text-green-400">
                                 {notifications.filter(n => n.timestamp > new Date(Date.now() - 24 * 60 * 60 * 1000)).length}
                             </div>
-                            <div className="text-xs text-gray-400">24 Jam Terakhir</div>
+                            <div className="text-base text-gray-400">24 Jam Terakhir</div>
                         </div>
                     </div>
                 </div>

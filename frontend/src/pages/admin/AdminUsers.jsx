@@ -1,33 +1,33 @@
 import { useState } from 'react';
 import {
-    Search,
-    Filter,
-    MoreVertical,
-    UserPlus,
-    Edit,
-    Trash,
-    XCircle,
-    CheckCircle,
-    Mail,
-    Shield,
-    Calendar,
-    Activity,
-    Eye,
-    Download,
-    X
-} from 'lucide-react';
+    MagnifierIcon as Search,
+    FilterIcon as Filter,
+    MenuDotsVerticalIcon as MoreVertical,
+    UserPlusIcon as UserPlus,
+    Pen2Icon as Edit,
+    TrashBinTrashIcon as Trash,
+    CloseCircleIcon as XCircle,
+    CheckCircleIcon as CheckCircle,
+    LetterIcon as Mail,
+    ShieldIcon as Shield,
+    CalendarIcon as Calendar,
+    Pulse2Icon as Activity,
+    EyeIcon as Eye,
+    DownloadIcon as Download,
+    CloseIcon as X
+} from '@solar-icons/react/linear';
 import { Dropdown } from 'primereact/dropdown';
 
 /*
 STANDARD DROPDOWN STYLING PATTERN (AdminAnalytics Style):
-- itemTemplate with: "flex items-center py-1 text-white rounded-lg transition-colors text-sm"
-- valueTemplate with: "flex items-center text-white text-sm"
-- pt.root: "bg-gray-700/50 border border-gray-600 rounded-md text-white min-h-[38px] focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-sm flex items-center"
-- pt.input: "text-white bg-transparent px-3 h-full w-full text-sm flex items-center"
+- itemTemplate with: "flex items-center py-1 text-white rounded-lg transition-colors text-base"
+- valueTemplate with: "flex items-center text-white text-base"
+- pt.root: "bg-gray-700/50 border border-gray-600 rounded-md text-white min-h-[38px] focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-base flex items-center"
+- pt.input: "text-white bg-transparent px-3 h-full w-full text-base flex items-center"
 - pt.trigger: "text-gray-400 hover:text-white w-8 h-8 flex items-center justify-center"
-- pt.panel: "bg-gray-800/95 backdrop-blur-sm border border-gray-700/50 rounded-xl shadow-xl mt-1 z-50"
+- pt.panel: "bg-slate-900 border border-slate-800 rounded-lg  mt-1 z-50"
 - pt.wrapper: "max-h-48 overflow-y-auto"
-- pt.item: "text-white hover:bg-gray-700/50 px-3 py-2 cursor-pointer transition-colors border-none text-sm"
+- pt.item: "text-white hover:bg-gray-700/50 px-3 py-2 cursor-pointer transition-colors border-none text-base"
 */
 
 const AdminUsers = () => {
@@ -158,9 +158,9 @@ const AdminUsers = () => {
 
     // Modal Components
     const UserModal = () => (
-        <div className="fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center z-50 p-4">
-            <div className="bg-gray-800/95 backdrop-blur-sm rounded-2xl shadow-2xl max-w-md w-full mx-4 transform transition-all border border-gray-700/50">
-                <div className="flex items-center justify-between p-6 border-b border-gray-700/50">                <h3 className="text-xl font-bold text-white">
+        <div className="fixed inset-0 bg-slate-950/70 flex items-center justify-center z-50 p-4">
+            <div className="bg-slate-900 rounded-lg  max-w-md w-full mx-4 transform transition-all border border-slate-800">
+                <div className="flex items-center justify-between p-6 border-b border-slate-800">                <h3 className="text-xl font-medium text-white">
                     {selectedUser?.id ? 'Edit Pengguna' : 'Tambah Pengguna Baru'}
                 </h3>
                     <button
@@ -170,7 +170,7 @@ const AdminUsers = () => {
                         <X className="w-5 h-5 text-gray-400" />
                     </button>
                 </div>                <div className="p-6 space-y-4">
-                    <div>                    <label className="block text-sm font-medium text-gray-300 mb-2">Nama</label>
+                    <div>                    <label className="block text-base font-medium text-gray-300 mb-2">Nama</label>
                         <input
                             type="text"
                             defaultValue={selectedUser?.name || ''}
@@ -179,7 +179,7 @@ const AdminUsers = () => {
                         />
                     </div>
                     <div>
-                        <label className="block text-sm font-medium text-gray-300 mb-2">Email</label>
+                        <label className="block text-base font-medium text-gray-300 mb-2">Email</label>
                         <input
                             type="email"
                             defaultValue={selectedUser?.email || ''}
@@ -187,7 +187,7 @@ const AdminUsers = () => {
                             placeholder="Masukkan alamat email"
                         />
                     </div>                <div>
-                        <label className="block text-sm font-medium text-gray-300 mb-2">Peran</label>
+                        <label className="block text-base font-medium text-gray-300 mb-2">Peran</label>
                         <Dropdown
                             value={selectedUser?.role || modalUserRole}
                             onChange={(e) => setModalUserRole(e.value)}
@@ -195,39 +195,39 @@ const AdminUsers = () => {
                             placeholder="Pilih Peran"
                             className="w-full"
                             itemTemplate={(option) => (
-                                <div className="flex items-center py-1 text-white rounded-lg transition-colors text-sm">
+                                <div className="flex items-center py-1 text-white rounded-lg transition-colors text-base">
                                     {option.label}
                                 </div>
                             )}
                             valueTemplate={(option) => (
-                                <div className="flex items-center text-white text-sm">
+                                <div className="flex items-center text-white text-base">
                                     {option ? option.label : 'Pilih Peran'}
                                 </div>
                             )}
                             pt={{
                                 root: {
-                                    className: 'bg-gray-700/50 border border-gray-600 rounded-md text-white min-h-[38px] focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-sm flex items-center'
+                                    className: 'bg-gray-700/50 border border-gray-600 rounded-md text-white min-h-[38px] focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-base flex items-center'
                                 },
                                 input: {
-                                    className: 'text-white bg-transparent px-3 h-full w-full text-sm flex items-center'
+                                    className: 'text-white bg-transparent px-3 h-full w-full text-base flex items-center'
                                 },
                                 trigger: {
                                     className: 'text-gray-400 hover:text-white w-8 h-8 flex items-center justify-center'
                                 },
                                 panel: {
-                                    className: 'bg-gray-800/95 backdrop-blur-sm border border-gray-700/50 rounded-xl shadow-xl mt-1 z-50'
+                                    className: 'bg-slate-900 border border-slate-800 rounded-lg  mt-1 z-50'
                                 },
                                 wrapper: {
                                     className: 'max-h-48 overflow-y-auto'
                                 },
                                 item: {
-                                    className: 'text-white hover:bg-gray-700/50 px-3 py-2 cursor-pointer transition-colors border-none text-sm'
+                                    className: 'text-white hover:bg-gray-700/50 px-3 py-2 cursor-pointer transition-colors border-none text-base'
                                 }
                             }}
                         />
                     </div>
                     <div>
-                        <label className="block text-sm font-medium text-gray-300 mb-2">Status</label>
+                        <label className="block text-base font-medium text-gray-300 mb-2">Status</label>
                         <Dropdown
                             value={selectedUser?.status || modalUserStatus}
                             onChange={(e) => setModalUserStatus(e.value)}
@@ -235,45 +235,45 @@ const AdminUsers = () => {
                             placeholder="Pilih Status"
                             className="w-full"
                             itemTemplate={(option) => (
-                                <div className="flex items-center py-1 text-white rounded-lg transition-colors text-sm">
+                                <div className="flex items-center py-1 text-white rounded-lg transition-colors text-base">
                                     {option.label}
                                 </div>
                             )}
                             valueTemplate={(option) => (
-                                <div className="flex items-center text-white text-sm">
+                                <div className="flex items-center text-white text-base">
                                     {option ? option.label : 'Pilih Status'}
                                 </div>
                             )}
                             pt={{
                                 root: {
-                                    className: 'bg-gray-700/50 border border-gray-600 rounded-md text-white min-h-[38px] focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-sm flex items-center'
+                                    className: 'bg-gray-700/50 border border-gray-600 rounded-md text-white min-h-[38px] focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-base flex items-center'
                                 },
                                 input: {
-                                    className: 'text-white bg-transparent px-3 h-full w-full text-sm flex items-center'
+                                    className: 'text-white bg-transparent px-3 h-full w-full text-base flex items-center'
                                 },
                                 trigger: {
                                     className: 'text-gray-400 hover:text-white w-8 h-8 flex items-center justify-center'
                                 },
                                 panel: {
-                                    className: 'bg-gray-800/95 backdrop-blur-sm border border-gray-700/50 rounded-xl shadow-xl mt-1 z-50'
+                                    className: 'bg-slate-900 border border-slate-800 rounded-lg  mt-1 z-50'
                                 },
                                 wrapper: {
                                     className: 'max-h-48 overflow-y-auto'
                                 },
                                 item: {
-                                    className: 'text-white hover:bg-gray-700/50 px-3 py-2 cursor-pointer transition-colors border-none text-sm'
+                                    className: 'text-white hover:bg-gray-700/50 px-3 py-2 cursor-pointer transition-colors border-none text-base'
                                 }
                             }}
                         />
                     </div>
-                </div>                <div className="flex space-x-3 p-6 border-t border-gray-700/50">
+                </div>                <div className="flex space-x-3 p-6 border-t border-slate-800">
                     <button onClick={() => setShowUserModal(false)}
-                        className="flex-1 px-4 py-3 text-gray-300 bg-gray-700/50 border border-gray-600 rounded-xl hover:bg-gray-600/50 focus:ring-4 focus:ring-gray-600/25 transition-all duration-200 font-medium"
+                        className="flex-1 px-4 py-3 text-gray-300 bg-gray-700/50 border border-gray-600 rounded-lg hover:bg-gray-600/50 focus:ring-4 focus:ring-gray-600/25 transition-all duration-200 font-medium"
                     >
                         Batal
                     </button>
                     <button
-                        className="flex-1 px-4 py-3 bg-blue-600 text-white rounded-xl hover:bg-blue-700 focus:ring-4 focus:ring-blue-500/25 transition-all duration-200 font-medium"
+                        className="flex-1 px-4 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 focus:ring-4 focus:ring-blue-500/25 transition-all duration-200 font-medium"
                     >
                         {selectedUser?.id ? 'Perbarui Pengguna' : 'Buat Pengguna'}
                     </button>
@@ -281,12 +281,12 @@ const AdminUsers = () => {
             </div>
         </div>
     ); const DeleteModal = () => (
-        <div className="fixed inset-0 bg-black bg-opacity-60 backdrop-blur-sm flex items-center justify-center z-50 p-4">
-            <div className="bg-gray-800/95 backdrop-blur-sm rounded-2xl shadow-2xl max-w-md w-full mx-4 transform transition-all border border-gray-700/50">
+        <div className="fixed inset-0 bg-slate-950/70 flex items-center justify-center z-50 p-4">
+            <div className="bg-slate-900 rounded-lg  max-w-md w-full mx-4 transform transition-all border border-slate-800">
                 <div className="p-6">
                     <div className="flex items-center justify-center w-16 h-16 mx-auto mb-4 bg-red-900/30 rounded-full border border-red-600/30">
                         <Trash className="w-8 h-8 text-red-400" />
-                    </div>                    <h3 className="text-xl font-bold text-white text-center mb-2">
+                    </div>                    <h3 className="text-xl font-medium text-white text-center mb-2">
                         Hapus Pengguna
                     </h3>
                     <p className="text-gray-300 text-center mb-6">
@@ -294,7 +294,7 @@ const AdminUsers = () => {
                     </p>
                     <div className="flex space-x-3">
                         <button onClick={() => setShowDeleteModal(false)}
-                            className="flex-1 px-4 py-3 text-gray-300 bg-gray-700/50 border border-gray-600 rounded-xl hover:bg-gray-600/50 focus:ring-4 focus:ring-gray-600/25 transition-all duration-200 font-medium"
+                            className="flex-1 px-4 py-3 text-gray-300 bg-gray-700/50 border border-gray-600 rounded-lg hover:bg-gray-600/50 focus:ring-4 focus:ring-gray-600/25 transition-all duration-200 font-medium"
                         >
                             Batal
                         </button>
@@ -304,7 +304,7 @@ const AdminUsers = () => {
                                 setShowDeleteModal(false);
                                 setUserToDelete(null);
                             }}
-                            className="flex-1 px-4 py-3 bg-red-600 text-white rounded-xl hover:bg-red-700 focus:ring-4 focus:ring-red-500/25 transition-all duration-200 font-medium"
+                            className="flex-1 px-4 py-3 bg-red-600 text-white rounded-lg hover:bg-red-700 focus:ring-4 focus:ring-red-500/25 transition-all duration-200 font-medium"
                         >
                             Hapus Pengguna
                         </button>
@@ -317,10 +317,10 @@ const AdminUsers = () => {
     return (<div className="space-y-6">
         {/* Header */}
         <div className="md:flex md:items-center md:justify-between">
-            <div className="min-w-0 flex-1">                <h2 className="text-2xl font-bold leading-7 text-white sm:truncate sm:text-3xl sm:tracking-tight">
+            <div className="min-w-0 flex-1">                <h2 className="text-2xl font-medium leading-7 text-white sm:truncate sm:text-3xl sm:tracking-tight">
                 Manajemen Pengguna
             </h2>
-                <p className="mt-1 text-sm text-gray-400">
+                <p className="mt-1 text-base text-gray-400">
                     Kelola akun pengguna, peran, dan izin.
                 </p>
             </div>
@@ -331,7 +331,7 @@ const AdminUsers = () => {
                     setModalUserStatus('active');
                     setShowUserModal(true);
                 }}
-                className="ml-3 inline-flex items-center rounded-md bg-blue-600 px-3 py-2 text-sm font-semibold text-white shadow-sm hover:bg-blue-700 transition-colors"
+                className="ml-3 inline-flex items-center rounded-md bg-blue-600 px-3 py-2 text-base font-medium text-white  hover:bg-blue-700 transition-colors"
             ><UserPlus className="h-4 w-4 mr-2" />
                 Tambah Pengguna
             </button>
@@ -339,7 +339,7 @@ const AdminUsers = () => {
         </div>
 
         {/* Filters */}
-        <div className="bg-gray-800/50 backdrop-blur-sm p-6 rounded-xl shadow-lg border border-gray-700/50">
+        <div className="">
             <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
                 {/* Search */}
                 <div className="relative">
@@ -350,7 +350,7 @@ const AdminUsers = () => {
                         value=
                         {searchTerm}
                         onChange={(e) => setSearchTerm(e.target.value)}
-                        className="w-full pl-10 pr-3 py-2 border border-gray-600 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 bg-gray-700/50 text-white text-sm placeholder-gray-400"
+                        className="w-full pl-10 pr-3 py-2 border border-gray-600 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 bg-gray-700/50 text-white text-base placeholder-gray-400"
                     />
                 </div>                {/* Role Filter */}
                 <Dropdown
@@ -360,33 +360,33 @@ const AdminUsers = () => {
                     placeholder="Semua Role"
                     className="w-full"
                     itemTemplate={(option) => (
-                        <div className="flex items-center py-1 text-white rounded-lg transition-colors text-sm">
+                        <div className="flex items-center py-1 text-white rounded-lg transition-colors text-base">
                             {option.label}
                         </div>
                     )}
                     valueTemplate={(option) => (
-                        <div className="flex items-center text-white text-sm">
+                        <div className="flex items-center text-white text-base">
                             {option ? option.label : 'Semua Role'}
                         </div>
                     )}
                     pt={{
                         root: {
-                            className: 'bg-gray-700/50 border border-gray-600 rounded-md text-white min-h-[38px] focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-sm flex items-center'
+                            className: 'bg-gray-700/50 border border-gray-600 rounded-md text-white min-h-[38px] focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-base flex items-center'
                         },
                         input: {
-                            className: 'text-white bg-transparent px-3 h-full w-full text-sm flex items-center'
+                            className: 'text-white bg-transparent px-3 h-full w-full text-base flex items-center'
                         },
                         trigger: {
                             className: 'text-gray-400 hover:text-white w-8 h-8 flex items-center justify-center'
                         },
                         panel: {
-                            className: 'bg-gray-800/95 backdrop-blur-sm border border-gray-700/50 rounded-xl shadow-xl mt-1 z-50'
+                            className: 'bg-slate-900 border border-slate-800 rounded-lg  mt-1 z-50'
                         },
                         wrapper: {
                             className: 'max-h-48 overflow-y-auto'
                         },
                         item: {
-                            className: 'text-white hover:bg-gray-700/50 px-3 py-2 cursor-pointer transition-colors border-none text-sm'
+                            className: 'text-white hover:bg-gray-700/50 px-3 py-2 cursor-pointer transition-colors border-none text-base'
                         }
                     }}
                 />
@@ -399,64 +399,64 @@ const AdminUsers = () => {
                     placeholder="Semua Status"
                     className="w-full"
                     itemTemplate={(option) => (
-                        <div className="flex items-center py-1 text-white rounded-lg transition-colors text-sm">
+                        <div className="flex items-center py-1 text-white rounded-lg transition-colors text-base">
                             {option.label}
                         </div>
                     )}
                     valueTemplate={(option) => (
-                        <div className="flex items-center text-white text-sm">
+                        <div className="flex items-center text-white text-base">
                             {option ? option.label : 'Semua Status'}
                         </div>
                     )}
                     pt={{
                         root: {
-                            className: 'bg-gray-700/50 border border-gray-600 rounded-md text-white min-h-[38px] focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-sm flex items-center'
+                            className: 'bg-gray-700/50 border border-gray-600 rounded-md text-white min-h-[38px] focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-base flex items-center'
                         },
                         input: {
-                            className: 'text-white bg-transparent px-3 h-full w-full text-sm flex items-center'
+                            className: 'text-white bg-transparent px-3 h-full w-full text-base flex items-center'
                         },
                         trigger: {
                             className: 'text-gray-400 hover:text-white w-8 h-8 flex items-center justify-center'
                         },
                         panel: {
-                            className: 'bg-gray-800/95 backdrop-blur-sm border border-gray-700/50 rounded-xl shadow-xl mt-1 z-50'
+                            className: 'bg-slate-900 border border-slate-800 rounded-lg  mt-1 z-50'
                         },
                         wrapper: {
                             className: 'max-h-48 overflow-y-auto'
                         },
                         item: {
-                            className: 'text-white hover:bg-gray-700/50 px-3 py-2 cursor-pointer transition-colors border-none text-sm'
+                            className: 'text-white hover:bg-gray-700/50 px-3 py-2 cursor-pointer transition-colors border-none text-base'
                         }
                     }}
                 />
 
                 {/* Export Button */}
-                <button className="inline-flex items-center justify-center px-3 py-2 border border-gray-600 rounded-md text-sm font-medium text-gray-300 bg-gray-700/50 hover:bg-gray-600/50 transition-colors">
+                <button className="inline-flex items-center justify-center px-3 py-2 border border-gray-600 rounded-md text-base font-medium text-gray-300 bg-gray-700/50 hover:bg-gray-600/50 transition-colors">
                     <Download className="h-4 w-4 mr-2" />
                     Ekspor
                 </button>
             </div>
         </div>        {/* Users Table */}
-        <div className="bg-gray-800/50 backdrop-blur-sm shadow-lg rounded-xl overflow-hidden border border-gray-700/50">
+        <div className="bg-slate-900  rounded-lg overflow-hidden border border-slate-800">
             <div className="admin-table-container overflow-x-auto">
                 <table className="min-w-full divide-y divide-gray-700/50">
                     <thead className="bg-gray-900/50">
-                        <tr>                            <th className="px-4 md:px-6 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">
+                        <tr>                            <th className="px-4 md:px-6 py-3 text-left text-base font-medium text-gray-400 ">
                             Pengguna
                         </th>
-                            <th className="px-4 md:px-6 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">
+                            <th className="px-4 md:px-6 py-3 text-left text-base font-medium text-gray-400 ">
                                 Peran
                             </th>
-                            <th className="px-4 md:px-6 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">
+                            <th className="px-4 md:px-6 py-3 text-left text-base font-medium text-gray-400 ">
                                 Status
                             </th>
-                            <th className="px-4 md:px-6 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider hidden-mobile">
+                            <th className="px-4 md:px-6 py-3 text-left text-base font-medium text-gray-400  hidden-mobile">
                                 Aktivitas
                             </th>
-                            <th className="px-4 md:px-6 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider hidden-mobile">
+                            <th className="px-4 md:px-6 py-3 text-left text-base font-medium text-gray-400  hidden-mobile">
                                 Konten
                             </th>
-                            <th className="px-4 md:px-6 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider hidden-mobile">
+                            <th className="px-4 md:px-6 py-3 text-left text-base font-medium text-gray-400  hidden-mobile">
                                 Bergabung
                             </th>
                             <th className="relative px-4 md:px-6 py-3">
@@ -475,58 +475,58 @@ const AdminUsers = () => {
                                             alt={user.name}
                                         />
                                         <div className="ml-3 md:ml-4">
-                                            <div className="text-sm font-medium text-white truncate max-w-[150px] md:max-w-none">
+                                            <div className="text-base font-medium text-white truncate max-w-[150px] md:max-w-none">
                                                 {user.name}
                                             </div>
-                                            <div className="text-xs md:text-sm text-gray-400 truncate max-w-[150px] md:max-w-none">
+                                            <div className="text-base md:text-base text-gray-400 truncate max-w-[150px] md:max-w-none">
                                                 {user.email}
                                             </div>
                                         </div>
                                     </div>
                                 </td>
                                 <td className="px-4 md:px-6 py-4 whitespace-nowrap" data-label="Peran">
-                                    <span className={`inline-flex px-2 py-1 text-xs font-semibold rounded-full ${getRoleColor(user.role)}`}>
+                                    <span className={`inline-flex px-2 py-1 text-base font-medium rounded-full ${getRoleColor(user.role)}`}>
                                         {user.role}
                                     </span>
                                 </td>
                                 <td className="px-4 md:px-6 py-4 whitespace-nowrap" data-label="Status">
-                                    <span className={`inline-flex px-2 py-1 text-xs font-semibold rounded-full ${getStatusColor(user.status)}`}>
+                                    <span className={`inline-flex px-2 py-1 text-base font-medium rounded-full ${getStatusColor(user.status)}`}>
                                         {user.status}
                                     </span>
                                 </td>
-                                <td className="px-4 md:px-6 py-4 whitespace-nowrap text-sm text-gray-300 hidden-mobile" data-label="Aktivitas">
+                                <td className="px-4 md:px-6 py-4 whitespace-nowrap text-base text-gray-300 hidden-mobile" data-label="Aktivitas">
                                     {user.lastActive}
                                 </td>
-                                <td className="px-4 md:px-6 py-4 whitespace-nowrap text-sm text-gray-300 hidden-mobile" data-label="Konten">                                    <div className="text-sm">
+                                <td className="px-4 md:px-6 py-4 whitespace-nowrap text-base text-gray-300 hidden-mobile" data-label="Konten">                                    <div className="text-base">
                                     <div>{user.notes} catatan</div>
                                     <div>{user.posts} postingan</div>
                                 </div>
                                 </td>
-                                <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-300">
+                                <td className="px-6 py-4 whitespace-nowrap text-base text-gray-300">
                                     {user.joinDate}
-                                </td>                                    <td className="px-6 py-4 whitespace-nowrap text-right text-sm font-medium relative"><button
+                                </td>                                    <td className="px-6 py-4 whitespace-nowrap text-right text-base font-medium relative"><button
                                     onClick={() => setActionMenuOpen(actionMenuOpen === user.id ? null : user.id)}
                                     className="text-gray-400 hover:text-gray-200 p-1 rounded-lg hover:bg-gray-700/30 transition-colors"
                                 >
                                     <MoreVertical className="h-5 w-5" />
                                 </button>{actionMenuOpen === user.id && (
-                                    <div className="absolute right-8 top-full mt-1 w-48 bg-gray-800/95 backdrop-blur-sm rounded-xl shadow-xl z-10 border border-gray-700/50">
+                                    <div className="absolute right-8 top-full mt-1 w-48 bg-slate-900 rounded-lg  z-10 border border-slate-800">
                                         <div className="py-1">                                                    <button
                                             onClick={() => handleUserAction('edit', user)}
-                                            className="flex items-center w-full px-4 py-2 text-sm text-gray-300 hover:bg-gray-700/50 transition-colors"
+                                            className="flex items-center w-full px-4 py-2 text-base text-gray-300 hover:bg-gray-700/50 transition-colors"
                                         >                                            <Edit className="h-4 w-4 mr-2" />
                                             Edit Pengguna
                                         </button>
                                             {user.status === 'active' ? (<button
                                                 onClick={() => handleUserAction('suspend', user)}
-                                                className="flex items-center w-full px-4 py-2 text-sm text-gray-300 hover:bg-gray-700/50 transition-colors"
+                                                className="flex items-center w-full px-4 py-2 text-base text-gray-300 hover:bg-gray-700/50 transition-colors"
                                             >
                                                 <XCircle className="h-4 w-4 mr-2" />
                                                 Tangguhkan Pengguna
                                             </button>
                                             ) : (<button
                                                 onClick={() => handleUserAction('activate', user)}
-                                                className="flex items-center w-full px-4 py-2 text-sm text-gray-300 hover:bg-gray-700/50 transition-colors"
+                                                className="flex items-center w-full px-4 py-2 text-base text-gray-300 hover:bg-gray-700/50 transition-colors"
                                             >
                                                 <CheckCircle className="h-4 w-4 mr-2" />
                                                 Aktifkan Pengguna
@@ -536,7 +536,7 @@ const AdminUsers = () => {
                                                     setUserToDelete(user);
                                                     setShowDeleteModal(true);
                                                 }}
-                                                className="flex items-center w-full px-4 py-2 text-sm text-red-400 hover:bg-gray-700/50 transition-colors"
+                                                className="flex items-center w-full px-4 py-2 text-base text-red-400 hover:bg-gray-700/50 transition-colors"
                                             >
                                                 <Trash className="h-4 w-4 mr-2" />
                                                 Hapus Pengguna
