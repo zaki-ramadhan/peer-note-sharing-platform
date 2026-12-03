@@ -6,14 +6,6 @@ html {
 		-apple-system, sans-serif;
 }
 
-/* Glass morphism effect */
-.glass {
-	background: rgba(255, 255, 255, 0.25);
-	backdrop-filter: blur(10px);
-	border: 1px solid rgba(255, 255, 255, 0.18);
-}
-
-/* Line clamp utilities */
 .line-clamp-1 {
 	overflow: hidden;
 	display: -webkit-box;
@@ -90,47 +82,29 @@ body {
 }
 
 .Toastify__toast {
-	border-radius: 12px;
-	padding: 16px;
-	box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
-	backdrop-filter: blur(10px);
-	border: 1px solid rgba(255, 255, 255, 0.2);
+	border-radius: 6px;
+	padding: 12px 16px;
+	box-shadow: none;
+	border: 1px solid rgba(0, 0, 0, 0.08);
 }
 
 .Toastify__toast--success {
-	background: linear-gradient(
-		135deg,
-		rgba(34, 197, 94, 0.95) 0%,
-		rgba(16, 185, 129, 0.95)
-			100%
-	);
+	background: #16a34a;
 	color: white;
 }
 
 .Toastify__toast--error {
-	background: linear-gradient(
-		135deg,
-		rgba(239, 68, 68, 0.95) 0%,
-		rgba(220, 38, 38, 0.95) 100%
-	);
+	background: #dc2626;
 	color: white;
 }
 
 .Toastify__toast--info {
-	background: linear-gradient(
-		135deg,
-		rgba(59, 130, 246, 0.95) 0%,
-		rgba(37, 99, 235, 0.95) 100%
-	);
+	background: #2563eb;
 	color: white;
 }
 
 .Toastify__toast--warning {
-	background: linear-gradient(
-		135deg,
-		rgba(245, 158, 11, 0.95) 0%,
-		rgba(217, 119, 6, 0.95) 100%
-	);
+	background: #d97706;
 	color: white;
 }
 
@@ -148,11 +122,11 @@ body {
 
 /* Custom PrimeReact Dropdown Styles for Dark Theme */
 .p-dropdown {
-	background: rgba(55, 65, 81, 0.5) !important;
-	border: 1px solid rgb(75, 85, 99) !important;
-	color: white !important;
-	font-size: 0.875rem !important; /* text-sm equivalent */
-	min-height: 38px !important; /* Slightly smaller height */
+	background: #1e293b !important;
+	border: 1px solid #334155 !important;
+	color: #f8fafc !important;
+	font-size: 0.875rem !important;
+	min-height: 38px !important;
 	display: flex !important;
 	align-items: center !important;
 }
@@ -184,13 +158,11 @@ body {
 }
 
 .p-dropdown-panel {
-	background: rgba(31, 41, 55, 0.95) !important;
-	backdrop-filter: blur(12px) !important;
-	border: 1px solid rgba(75, 85, 99, 0.5) !important;
-	border-radius: 12px !important;
-	box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3),
-		0 10px 10px -5px rgba(0, 0, 0, 0.2) !important;
-	font-size: 0.875rem !important; /* text-sm equivalent */
+	background: #0f172a !important;
+	border: 1px solid #1e293b !important;
+	border-radius: 8px !important;
+	box-shadow: none !important;
+	font-size: 0.875rem !important;
 }
 
 .p-dropdown-item {

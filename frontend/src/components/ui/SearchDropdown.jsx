@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router';
-import { Search, FileText, User, Hash, Clock } from 'lucide-react';
+import { MagnifierIcon, DocumentTextIcon, UserIcon, ClockCircleIcon } from '@solar-icons/react/linear';
 import { generateDummyNotes } from '@data/dummyData';
 
 const SearchDropdown = ({ isOpen, searchQuery, onClose }) => {
@@ -60,25 +60,23 @@ const SearchDropdown = ({ isOpen, searchQuery, onClose }) => {
     const totalResults = searchResults.notes.length + searchResults.users.length + searchResults.subjects.length;
 
     return (
-        <div className="absolute top-full right-0 mt-2 w-96 bg-white rounded-2xl shadow-xl border border-gray-200 max-h-96 overflow-y-auto z-50">
+        <div className="absolute top-full right-0 mt-2 w-80 sm:w-96 bg-white rounded-lg border border-slate-200 max-h-96 overflow-y-auto z-50">
             {isLoading ? (
                 <div className="p-4 text-center">
                     <div className="animate-spin rounded-full h-6 w-6 border-b-2 border-blue-600 mx-auto"></div>
-                    <p className="text-sm text-gray-500 mt-2">Mencari...</p>
+                    <p className="text-base text-gray-500 mt-2">Mencari...</p>
                 </div>
             ) : totalResults === 0 && searchQuery.trim() ? (
                 <div className="p-6 text-center">
-                    <Search className="h-12 w-12 text-gray-300 mx-auto mb-3" />
-                    <h3 className="text-sm font-medium text-gray-900 mb-1">Tidak ada hasil ditemukan</h3>
-                    <p className="text-xs text-gray-500">
-                        Coba gunakan kata kunci yang berbeda atau periksa ejaan
+                    <h3 className="text-base font-medium text-slate-900 mb-1">Tidak ada hasil ditemukan</h3>
+                    <p className="text-base text-slate-500">
+                        Coba gunakan kata kunci lain.
                     </p>
                     <Link
                         to={`/notes?search=${encodeURIComponent(searchQuery)}`}
-                        className="inline-flex items-center gap-2 mt-3 text-blue-600 hover:text-blue-700 text-sm font-medium"
+                        className="inline-block mt-3 text-blue-600 hover:text-blue-700 text-base font-medium"
                         onClick={onClose}
                     >
-                        <Search className="h-4 w-4" />
                         Cari di semua catatan
                     </Link>
                 </div>
@@ -87,7 +85,7 @@ const SearchDropdown = ({ isOpen, searchQuery, onClose }) => {
                     {/* Notes Section */}
                     {searchResults.notes.length > 0 && (
                         <div className="mb-2">
-                            <div className="px-4 py-2 text-xs font-semibold text-gray-500 uppercase tracking-wide border-b border-gray-100">
+                            <div className="px-4 py-2 text-base font-medium text-gray-500  border-b border-gray-100">
                                 Catatan ({searchResults.notes.length})
                             </div>
                             {searchResults.notes.map((note) => (
@@ -97,19 +95,19 @@ const SearchDropdown = ({ isOpen, searchQuery, onClose }) => {
                                     className="flex items-start gap-3 px-4 py-3 hover:bg-gray-50 transition-colors"
                                     onClick={onClose}
                                 >
-                                    <div className="p-2 bg-blue-50 rounded-lg">
-                                        <FileText className="h-4 w-4 text-blue-600" />
+                                    <div className="p-2 bg-blue-50 rounded-md">
+                                        <DocumentTextIcon className="h-4 w-4 text-blue-600" />
                                     </div>
                                     <div className="flex-1 min-w-0">
-                                        <h4 className="text-sm font-medium text-gray-900 truncate">
+                                        <h4 className="text-base font-medium text-slate-900 truncate">
                                             {note.title}
                                         </h4>
-                                        <p className="text-xs text-gray-500 truncate">
-                                            {note.subject} • {note.author.name}
+                                        <p className="text-base text-slate-500 truncate">
+                                            {note.subject} · {note.author.name}
                                         </p>
                                         <div className="flex items-center gap-1 mt-1">
-                                            <Clock className="h-3 w-3 text-gray-400" />
-                                            <span className="text-xs text-gray-400">
+                                            <ClockCircleIcon className="h-3.5 w-3.5 text-slate-400" />
+                                            <span className="text-base text-slate-400">
                                                 {new Date(note.uploadDate).toLocaleDateString('id-ID')}
                                             </span>
                                         </div>
@@ -122,7 +120,7 @@ const SearchDropdown = ({ isOpen, searchQuery, onClose }) => {
                     {/* Subjects Section */}
                     {searchResults.subjects.length > 0 && (
                         <div className="mb-2">
-                            <div className="px-4 py-2 text-xs font-semibold text-gray-500 uppercase tracking-wide border-b border-gray-100">
+                            <div className="px-4 py-2 text-base font-medium text-gray-500  border-b border-gray-100">
                                 Mata Kuliah ({searchResults.subjects.length})
                             </div>
                             {searchResults.subjects.map((subject, index) => (
@@ -135,8 +133,8 @@ const SearchDropdown = ({ isOpen, searchQuery, onClose }) => {
                                     <div className="p-2 bg-green-50 rounded-lg">
                                         <Hash className="h-4 w-4 text-green-600" />
                                     </div>
-                                    <div className="flex-1">                                        <h4 className="text-sm font-medium text-gray-900">{subject}</h4>
-                                        <p className="text-xs text-gray-500">
+                                    <div className="flex-1">                                        <h4 className="text-base font-medium text-gray-900">{subject}</h4>
+                                        <p className="text-base text-gray-500">
                                             {allNotes.filter(note => note.subject === subject).length} catatan tersedia
                                         </p>
                                     </div>
@@ -148,7 +146,7 @@ const SearchDropdown = ({ isOpen, searchQuery, onClose }) => {
                     {/* Users Section */}
                     {searchResults.users.length > 0 && (
                         <div className="mb-2">
-                            <div className="px-4 py-2 text-xs font-semibold text-gray-500 uppercase tracking-wide border-b border-gray-100">
+                            <div className="px-4 py-2 text-base font-medium text-gray-500  border-b border-gray-100">
                                 Pengguna ({searchResults.users.length})
                             </div>
                             {searchResults.users.map((user) => (
@@ -158,35 +156,33 @@ const SearchDropdown = ({ isOpen, searchQuery, onClose }) => {
                                     className="flex items-center gap-3 px-4 py-3 hover:bg-gray-50 transition-colors"
                                     onClick={onClose}
                                 >
-                                    <div className="p-2 bg-purple-50 rounded-lg">
-                                        <User className="h-4 w-4 text-purple-600" />
+                                    <div className="p-2 bg-slate-100 rounded-md">
+                                        <UserIcon className="h-4 w-4 text-slate-600" />
                                     </div>
                                     <div className="flex-1">
-                                        <h4 className="text-sm font-medium text-gray-900">{user.name}</h4>
-                                        <p className="text-xs text-gray-500">{user.university}</p>
+                                        <h4 className="text-base font-medium text-slate-900">{user.name}</h4>
+                                        <p className="text-base text-slate-500">{user.university}</p>
                                     </div>
                                 </Link>
                             ))}
                         </div>
                     )}
 
-                    {/* See All Results */}
-                    <div className="border-t border-gray-100 pt-2">
+                    <div className="border-t border-slate-200 pt-2">
                         <Link
                             to={`/notes?search=${encodeURIComponent(searchQuery)}`}
-                            className="flex items-center justify-center gap-2 px-4 py-3 text-blue-600 hover:text-blue-700 hover:bg-blue-50 transition-colors text-sm font-medium"
+                            className="flex items-center justify-center gap-2 px-4 py-2.5 text-blue-600 hover:text-blue-700 hover:bg-slate-50 transition-colors text-base font-medium"
                             onClick={onClose}
                         >
-                            <Search className="h-4 w-4" />
+                            <MagnifierIcon className="h-4 w-4" />
                             Lihat semua hasil untuk "{searchQuery}"
                         </Link>
                     </div>
                 </div>
             ) : searchQuery.trim() === '' ? (
                 <div className="p-6 text-center">
-                    <Search className="h-12 w-12 text-gray-300 mx-auto mb-3" />
-                    <h3 className="lg:text-sm font-medium text-gray-900 mb-1">Cari catatan, mata kuliah, atau pengguna</h3>
-                    <p className="text-sm lg:text-xs text-gray-500">
+                    <h3 className="text-base font-medium text-slate-900 mb-1">Cari catatan, mata kuliah, atau pengguna</h3>
+                    <p className="text-base text-slate-500">
                         Ketik kata kunci untuk mulai mencari
                     </p>
                 </div>

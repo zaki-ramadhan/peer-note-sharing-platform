@@ -1,6 +1,7 @@
 import { useState } from 'react';
-import { Search, Filter, SortAsc, SortDesc, Grid, List } from 'lucide-react';
-import { Button, Input, Badge } from '@ui';
+import { MagnifierIcon, FilterIcon, Widget2Icon, ListIcon } from '@solar-icons/react/linear';
+import { Button, Input } from '@ui';
+import { NOTE_SUBJECTS } from '@constants/platform';
 
 const NoteFilters = ({
     onFilterChange,
@@ -8,26 +9,14 @@ const NoteFilters = ({
     onViewChange,
     currentView = 'grid',
     filters = {},
-    className
+    className = ''
 }) => {
     const [showFilters, setShowFilters] = useState(false);
     const [searchTerm, setSearchTerm] = useState(filters.search || '');
     const [selectedSubject, setSelectedSubject] = useState(filters.subject || '');
     const [selectedSort, setSelectedSort] = useState(filters.sort || 'newest');
 
-    const subjects = [
-        'Matematika',
-        'Fisika',
-        'Kimia',
-        'Biologi',
-        'Bahasa Indonesia',
-        'Bahasa Inggris',
-        'Sejarah',
-        'Geografi',
-        'Ekonomi',
-        'Komputer',
-        'Lainnya'
-    ];
+    const subjects = NOTE_SUBJECTS;
 
     const sortOptions = [
         { value: 'newest', label: 'Terbaru' },
@@ -65,109 +54,91 @@ const NoteFilters = ({
     const activeFilterCount = Object.values(filters).filter(Boolean).length;
 
     return (
-        <div className={`bg-white rounded-lg border border-gray-200 p-4 ${className}`}>
-            {/* Top Row - Search and View Toggle */}
-            <div className="flex flex-col sm:flex-row sm:items-center gap-4 mb-4">
-                {/* Search */}
+        <div className={`${className}`}>
+            <div className="flex flex-col sm:flex-row sm:items-center gap-3">
                 <div className="flex-1">
                     <Input
-                        icon={Search}
+                        icon={MagnifierIcon}
                         placeholder="Cari catatan, judul, atau deskripsi..."
                         value={searchTerm}
                         onChange={handleSearchChange}
-                        className="w-full"
                     />
                 </div>
 
-                {/* View Toggle */}
-                <div className="flex items-center space-x-2">
-                    <div className="flex rounded-lg border border-gray-200">
-                        <Button
-                            variant={currentView === 'grid' ? 'primary' : 'ghost'}
-                            size="sm"
+                <div className="flex items-center gap-2">
+                    <div className="flex rounded-md border border-slate-200 overflow-hidden">
+                        <button
+                            type="button"
                             onClick={() => onViewChange?.('grid')}
-                            className="rounded-r-none"
+                            className={`p-2 ${currentView === 'grid' ? 'bg-blue-600 text-white' : 'bg-white text-slate-600 hover:bg-slate-50'}`}
+                            aria-label="Tampilan Grid"
                         >
-                            <Grid className="w-4 h-4" />
-                        </Button>
-                        <Button
-                            variant={currentView === 'list' ? 'primary' : 'ghost'}
-                            size="sm"
+                            <Widget2Icon className="w-4 h-4" />
+                        </button>
+                        <button
+                            type="button"
                             onClick={() => onViewChange?.('list')}
-                            className="rounded-l-none border-l"
+                            className={`p-2 border-l border-slate-200 ${currentView === 'list' ? 'bg-blue-600 text-white' : 'bg-white text-slate-600 hover:bg-slate-50'}`}
+                            aria-label="Tampilan List"
                         >
-                            <List className="w-4 h-4" />
-                        </Button>
+                            <ListIcon className="w-4 h-4" />
+                        </button>
                     </div>
 
                     <Button
-                        variant="outline"
+                        variant="secondary"
                         size="sm"
                         onClick={() => setShowFilters(!showFilters)}
-                        className="relative"
                     >
-                        <Filter className="w-4 h-4 mr-2" />
-                        Filter
-                        {activeFilterCount > 0 && (
-                            <Badge variant="danger" size="sm" className="absolute -top-2 -right-2 h-5 w-5 text-xs">
-                                {activeFilterCount}
-                            </Badge>
-                        )}
+                        <FilterIcon className="w-4 h-4" />
+                        <span>Filter{activeFilterCount > 0 ? ` (${activeFilterCount})` : ''}</span>
                     </Button>
                 </div>
             </div>
 
-            {/* Expandable Filters */}
             {showFilters && (
-                <div className="border-t border-gray-200 pt-4 space-y-4">
-                    {/* Subject Filter */}
+                <div className="mt-4 pt-4 border-t border-slate-200 space-y-4">
                     <div>
-                        <label className="block text-sm font-medium text-gray-700 mb-2">
+                        <label className="block text-base font-medium  text-slate-500 mb-2">
                             Mata Pelajaran
                         </label>
-                        <div className="flex flex-wrap gap-2">
+                        <div className="flex flex-wrap gap-1.5">
                             {subjects.map((subject) => (
-                                <Button
+                                <button
                                     key={subject}
-                                    variant={selectedSubject === subject ? 'primary' : 'outline'}
-                                    size="sm"
+                                    type="button"
                                     onClick={() => handleSubjectChange(subject)}
+                                    className={`px-2.5 py-1 text-base font-medium rounded-md border transition-colors ${selectedSubject === subject
+                                        ? 'bg-blue-600 text-white border-blue-600'
+                                        : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'
+                                        }`}
                                 >
                                     {subject}
-                                </Button>
+                                </button>
                             ))}
                         </div>
                     </div>
 
-                    {/* Sort Options */}
-                    <div>
-                        <label className="block text-sm font-medium text-gray-700 mb-2">
-                            Urutkan
-                        </label>
-                        <div className="flex flex-wrap gap-2">
-                            {sortOptions.map((option) => (
-                                <Button
-                                    key={option.value}
-                                    variant={selectedSort === option.value ? 'primary' : 'outline'}
-                                    size="sm"
-                                    onClick={() => handleSortChange(option.value)}
-                                >
-                                    {selectedSort === option.value && option.value === 'newest' && <SortDesc className="w-4 h-4 mr-1" />}
-                                    {selectedSort === option.value && option.value === 'oldest' && <SortAsc className="w-4 h-4 mr-1" />}
-                                    {option.label}
-                                </Button>
-                            ))}
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div className="flex items-center gap-2">
+                            <label className="text-base font-medium text-slate-600">Urutkan:</label>
+                            <select
+                                value={selectedSort}
+                                onChange={(e) => handleSortChange(e.target.value)}
+                                className="rounded-md border border-slate-300 bg-white px-2.5 py-1.5 text-base text-slate-900 focus:border-blue-600 focus:outline-none"
+                            >
+                                {sortOptions.map((opt) => (
+                                    <option key={opt.value} value={opt.value} className="bg-white text-slate-900">
+                                        {opt.label}
+                                    </option>
+                                ))}
+                            </select>
                         </div>
-                    </div>
 
-                    {/* Clear Filters */}
-                    {activeFilterCount > 0 && (
-                        <div className="flex justify-end">
-                            <Button variant="ghost" size="sm" onClick={clearFilters}>
-                                Hapus Semua Filter
-                            </Button>
-                        </div>
-                    )}
+                        <Button variant="ghost" size="sm" onClick={clearFilters}>
+                            Reset Filter
+                        </Button>
+                    </div>
                 </div>
             )}
         </div>
@@ -175,5 +146,3 @@ const NoteFilters = ({
 };
 
 export default NoteFilters;
-
-

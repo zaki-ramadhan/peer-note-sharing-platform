@@ -1,32 +1,23 @@
 import React from 'react';
 import { clsx } from 'clsx';
 
-const Card = React.forwardRef(({ className, children, variant = 'default', ...props }, ref) => {
-    const variants = {
-        default: 'bg-white shadow-sm border border-gray-200/50 hover:shadow-md hover:shadow-gray-200/20',
-        glass: 'backdrop-blur-lg bg-white/70 border border-white/20 shadow-md',
-        gradient: 'bg-gradient-to-br from-white to-gray-50 shadow-md border border-gray-200/50',
-        elevated: 'bg-white shadow-md border-0 hover:shadow-md'
-    };
-
-    return (<div
+const Card = React.forwardRef(({ className, children, ...props }, ref) => (
+    <div
         ref={ref}
         className={clsx(
-            'rounded-2xl overflow-hidden transition-all duration-300 hover:shadow-md font-["Hanken_Grotesk"]',
-            variants[variant],
+            'rounded-lg overflow-hidden bg-white border border-slate-200 font-["Hanken_Grotesk"]',
             className
         )}
         {...props}
     >
         {children}
     </div>
-    );
-});
+));
 
 const CardHeader = React.forwardRef(({ className, children, ...props }, ref) => (
     <div
         ref={ref}
-        className={clsx('px-6 py-5 border-b border-gray-100/50', className)}
+        className={clsx('px-4 py-3 border-b border-slate-200', className)}
         {...props}
     >
         {children}
@@ -36,7 +27,7 @@ const CardHeader = React.forwardRef(({ className, children, ...props }, ref) => 
 const CardContent = React.forwardRef(({ className, children, ...props }, ref) => (
     <div
         ref={ref}
-        className={clsx('px-6 py-5', className)}
+        className={clsx('p-4', className)}
         {...props}
     >
         {children}
@@ -46,7 +37,7 @@ const CardContent = React.forwardRef(({ className, children, ...props }, ref) =>
 const CardFooter = React.forwardRef(({ className, children, ...props }, ref) => (
     <div
         ref={ref}
-        className={clsx('px-6 py-4 border-t border-gray-100/50 bg-gray-50/50', className)}
+        className={clsx('px-4 py-3 border-t border-slate-200 bg-slate-50', className)}
         {...props}
     >
         {children}
@@ -56,7 +47,7 @@ const CardFooter = React.forwardRef(({ className, children, ...props }, ref) => 
 const CardTitle = React.forwardRef(({ className, children, ...props }, ref) => (
     <h3
         ref={ref}
-        className={clsx('text-xl font-bold text-gray-900 leading-tight', className)}
+        className={clsx('text-base font-medium text-slate-900 leading-snug', className)}
         {...props}
     >
         {children}
@@ -66,7 +57,7 @@ const CardTitle = React.forwardRef(({ className, children, ...props }, ref) => (
 const CardDescription = React.forwardRef(({ className, children, ...props }, ref) => (
     <p
         ref={ref}
-        className={clsx('text-sm text-gray-600 mt-2 leading-relaxed', className)}
+        className={clsx('text-base text-slate-600 mt-1 leading-relaxed', className)}
         {...props}
     >
         {children}

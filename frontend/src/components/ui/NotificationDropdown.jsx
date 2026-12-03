@@ -1,7 +1,16 @@
-import React from 'react';
 import { Link } from 'react-router';
-import { X, Check, CheckCheck, Trash2, Bell, Heart, Star, MessageSquare } from 'lucide-react';
+import {
+    CloseIcon,
+    CheckIcon,
+    CheckReadIcon,
+    TrashBinTrashIcon,
+    BellIcon,
+    HeartIcon,
+    StarIcon,
+    ChatRoundIcon
+} from '@solar-icons/react/linear';
 import { useNotifications } from '@hooks/useNotifications';
+import { formatRelativeTime } from '@utils/formatters';
 
 const NotificationDropdown = ({ isOpen, onClose }) => {
     const {
@@ -23,126 +32,104 @@ const NotificationDropdown = ({ isOpen, onClose }) => {
     const handleClearNotification = (e, notificationId) => {
         e.stopPropagation();
         clearNotification(notificationId);
-    }; const formatTime = (timestamp) => {
-        try {
-            const date = new Date(timestamp);
-            const now = new Date();
-            const diffMs = now - date;
-            const diffMins = Math.floor(diffMs / (1000 * 60));
-            const diffHours = Math.floor(diffMs / (1000 * 60 * 60));
-            const diffDays = Math.floor(diffMs / (1000 * 60 * 60 * 24)); if (diffDays > 0) {
-                return `${diffDays} hari lalu`;
-            } else if (diffHours > 0) {
-                return `${diffHours} jam lalu`;
-            } else if (diffMins > 0) {
-                return `${diffMins} menit lalu`;
-            } else {
-                return 'baru saja';
-            }
-        } catch {
-            return 'baru saja';
-        }
     };
+
+    const formatTime = (timestamp) => formatRelativeTime(timestamp);
 
     const getNotificationIcon = (type) => {
         switch (type) {
             case 'favorite':
-                return <Heart className="h-4 w-4 text-red-500" />;
+                return <HeartIcon className="h-4 w-4 text-red-500" />;
             case 'rating':
-                return <Star className="h-4 w-4 text-yellow-500" />;
+                return <StarIcon className="h-4 w-4 text-amber-500" />;
             case 'comment':
-                return <MessageSquare className="h-4 w-4 text-blue-500" />;
+                return <ChatRoundIcon className="h-4 w-4 text-blue-600" />;
             default:
-                return <Bell className="h-4 w-4 text-gray-500" />;
+                return <BellIcon className="h-4 w-4 text-slate-500" />;
         }
     };
 
     return (
-        <div className="absolute top-full right-0 mt-2 w-96 bg-white rounded-2xl shadow-xl border border-gray-200 max-h-96 z-50 font-['Hanken_Grotesk']">
-            {/* Header */}
-            <div className="flex items-center justify-between p-4 border-b border-gray-100">                <div>
-                <h3 className="text-lg font-semibold text-gray-900">Notifikasi</h3>
-                {unreadCount > 0 && (
-                    <p className="text-sm text-gray-500">{unreadCount} notifikasi belum dibaca</p>
-                )}
-            </div>
-                <div className="flex items-center space-x-2">
-                    {unreadCount > 0 && (<button
-                        onClick={markAllAsRead}
-                        className="text-sm text-blue-600 hover:text-blue-700 font-medium"
-                        title="Tandai semua telah dibaca"
-                    >
-                        <CheckCheck className="h-4 w-4" />
-                    </button>
+        <div className="absolute top-full right-0 mt-2 w-80 sm:w-96 bg-white rounded-lg border border-slate-200 max-h-96 z-50 font-['Hanken_Grotesk']">
+            <div className="flex items-center justify-between px-4 py-3 border-b border-slate-200">
+                <div>
+                    <h3 className="text-base font-medium text-slate-900">Notifikasi</h3>
+                    {unreadCount > 0 && (
+                        <p className="text-base text-slate-500">{unreadCount} belum dibaca</p>
                     )}
-                    {notifications.length > 0 && (<button
-                        onClick={clearAllNotifications}
-                        className="text-sm text-gray-400 hover:text-red-600 font-medium"
-                        title="Hapus semua notifikasi"
-                    >
-                        <Trash2 className="h-4 w-4" />
-                    </button>
-                    )}                    <button
+                </div>
+                <div className="flex items-center gap-2">
+                    {unreadCount > 0 && (
+                        <button
+                            onClick={markAllAsRead}
+                            className="text-blue-600 hover:text-blue-700 p-1"
+                            title="Tandai semua telah dibaca"
+                        >
+                            <CheckReadIcon className="h-4 w-4" />
+                        </button>
+                    )}
+                    {notifications.length > 0 && (
+                        <button
+                            onClick={clearAllNotifications}
+                            className="text-slate-400 hover:text-red-600 p-1"
+                            title="Hapus semua notifikasi"
+                        >
+                            <TrashBinTrashIcon className="h-4 w-4" />
+                        </button>
+                    )}
+                    <button
                         onClick={onClose}
-                        className="text-gray-400 hover:text-gray-600"
+                        className="text-slate-400 hover:text-slate-600 p-1"
                         title="Tutup"
                     >
-                        <X className="h-4 w-4" />
+                        <CloseIcon className="h-4 w-4" />
                     </button>
                 </div>
             </div>
 
-            {/* Notifications List */}
-            <div className="max-h-80 overflow-y-auto">
+            <div className="max-h-72 overflow-y-auto">
                 {notifications.length === 0 ? (
                     <div className="p-6 text-center">
-                        <Bell className="h-12 w-12 text-gray-300 mx-auto mb-3" />                        <h3 className="text-sm font-medium text-gray-900 mb-1">Tidak ada notifikasi</h3>
-                        <p className="text-xs text-gray-500">
-                            Anda sudah melihat semua! Tidak ada notifikasi baru.
-                        </p>
+                        <p className="text-base font-medium text-slate-900 mb-1">Tidak ada notifikasi</p>
+                        <p className="text-base text-slate-500">Belum ada notifikasi baru.</p>
                     </div>
                 ) : (
-                    <div className="py-2">
+                    <div className="divide-y divide-slate-100">
                         {notifications.map((notification) => (
                             <div
                                 key={notification.id}
-                                className={`flex items-start gap-3 px-4 py-3 hover:bg-gray-50 transition-colors border-l-4 ${notification.read
-                                    ? 'border-transparent'
-                                    : 'border-blue-500 bg-blue-50/30'
-                                    }`}
+                                className={`flex items-start gap-3 px-4 py-3 hover:bg-slate-50 border-l-2 ${
+                                    notification.read ? 'border-transparent' : 'border-blue-600 bg-blue-50/30'
+                                }`}
                             >
-                                <div className="flex-shrink-0 p-2 bg-gray-100 rounded-lg">
+                                <div className="shrink-0 p-1.5 bg-slate-100 rounded-md">
                                     {getNotificationIcon(notification.type)}
                                 </div>
-
                                 <div className="flex-1 min-w-0">
-                                    <div className="flex items-start justify-between">
-                                        <div className="flex-1">
-                                            <p className={`text-sm ${notification.read ? 'text-gray-600' : 'text-gray-900 font-medium'}`}>
+                                    <div className="flex items-start justify-between gap-2">
+                                        <div className="min-w-0">
+                                            <p className={`text-base ${notification.read ? 'text-slate-600' : 'text-slate-900 font-medium'}`}>
                                                 {notification.title}
                                             </p>
-                                            <p className="text-xs text-gray-500 mt-1">
-                                                {notification.message}
-                                            </p>
-                                            <p className="text-xs text-gray-400 mt-1">
-                                                {formatTime(notification.timestamp)}
-                                            </p>
+                                            <p className="text-base text-slate-500 mt-0.5">{notification.message}</p>
+                                            <p className="text-base text-slate-400 mt-0.5">{formatTime(notification.timestamp)}</p>
                                         </div>
-
-                                        <div className="flex items-center space-x-1 ml-2">
-                                            {!notification.read && (<button
-                                                onClick={(e) => handleMarkAsRead(e, notification.id)}
-                                                className="text-blue-600 hover:text-blue-700"
-                                                title="Tandai telah dibaca"
-                                            >
-                                                <Check className="h-3 w-3" />
-                                            </button>
-                                            )}                                            <button
+                                        <div className="flex items-center gap-1 shrink-0">
+                                            {!notification.read && (
+                                                <button
+                                                    onClick={(e) => handleMarkAsRead(e, notification.id)}
+                                                    className="text-blue-600 hover:text-blue-700 p-1"
+                                                    title="Tandai dibaca"
+                                                >
+                                                    <CheckIcon className="h-3.5 w-3.5" />
+                                                </button>
+                                            )}
+                                            <button
                                                 onClick={(e) => handleClearNotification(e, notification.id)}
-                                                className="text-gray-400 hover:text-red-600"
+                                                className="text-slate-400 hover:text-red-600 p-1"
                                                 title="Hapus notifikasi"
                                             >
-                                                <X className="h-3 w-3" />
+                                                <CloseIcon className="h-3.5 w-3.5" />
                                             </button>
                                         </div>
                                     </div>
@@ -153,15 +140,14 @@ const NotificationDropdown = ({ isOpen, onClose }) => {
                 )}
             </div>
 
-            {/* Footer */}
             {notifications.length > 0 && (
-                <div className="border-t border-gray-100 p-3">
+                <div className="border-t border-slate-200 p-2.5 text-center">
                     <Link
                         to="/notifications"
-                        className="block text-center text-blue-600 hover:text-blue-700 text-sm font-medium"
+                        className="text-blue-600 hover:text-blue-700 text-base font-medium"
                         onClick={onClose}
                     >
-                        View all notifications
+                        Lihat semua notifikasi
                     </Link>
                 </div>
             )}

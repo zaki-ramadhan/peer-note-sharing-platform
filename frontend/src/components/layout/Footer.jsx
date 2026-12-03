@@ -1,105 +1,154 @@
-import AOS from 'aos';
-import 'aos/dist/aos.css';
-import { Link } from 'react-router';
-import { BookOpen, Github, Twitter, Mail } from 'lucide-react';
+import { Link } from "react-router";
+import { BrandLogo } from "@components/ui";
 
-const Footer = () => {
-    AOS.init({
-        duration: 1400,
-        easing: 'ease',
-    });
-    const currentYear = new Date().getFullYear(); return (
-        <footer data-aos="fade-up" data-aos-delay="500" data-aos-offset="-100" className="bg-gray-50 border-t border-gray-200 font-['Hanken_Grotesk']">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-                <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
-                    {/* Logo and Description */}
-                    <div className="col-span-1 md:col-span-2">
-                        <Link to="/" className="flex items-center space-x-2 mb-4">
-                            <BookOpen className="h-8 w-8 text-blue-600" />
-                            <span className="text-xl font-bold text-gray-900">PeerNote</span>
-                        </Link>
-                        <p className="text-gray-600 text-sm leading-relaxed max-w-md">
-                            Platform berbagi catatan untuk mahasiswa dan pelajar.
-                            Saling upload, unduh, dan diskusi untuk pembelajaran yang lebih efektif.
-                        </p>
-                    </div>                    {/* Quick Links */}
-                    <div>
-                        <h3 className="text-sm font-semibold text-gray-900 mb-4">Tautan Cepat</h3>
-                        <ul className="space-y-2">
-                            <li>
-                                <Link to="/dashboard" className="text-sm text-gray-600 hover:text-blue-600 transition-colors">
-                                    Dasbor
-                                </Link>
-                            </li>
-                            <li>
-                                <Link to="/upload" className="text-sm text-gray-600 hover:text-blue-600 transition-colors">
-                                    Upload Catatan
-                                </Link>
-                            </li>
-                            <li>
-                                <Link to="/forum" className="text-sm text-gray-600 hover:text-blue-600 transition-colors">
-                                    Forum
-                                </Link>
-                            </li>
-                            <li>
-                                <Link to="/leaderboard" className="text-sm text-gray-600 hover:text-blue-600 transition-colors">
-                                    Papan Peringkat
-                                </Link>
-                            </li>
-                        </ul>
-                    </div>
+const Footer = ({ variant = "light" }) => {
+  const currentYear = new Date().getFullYear();
+  const isDark = variant === "dark";
 
-                    {/* Support */}
-                    <div>
-                        <h3 className="text-sm font-semibold text-gray-900 mb-4">Dukungan</h3>
-                        <ul className="space-y-2">
-                            <li>
-                                <Link to="/help" className="text-sm text-gray-600 hover:text-blue-600 transition-colors">
-                                    Pusat Bantuan
-                                </Link>
-                            </li>
-                            <li>
-                                <Link to="/privacy" className="text-sm text-gray-600 hover:text-blue-600 transition-colors">
-                                    Kebijakan Privasi
-                                </Link>
-                            </li>
-                            <li>
-                                <Link to="/terms" className="text-sm text-gray-600 hover:text-blue-600 transition-colors">
-                                    Syarat Layanan
-                                </Link>
-                            </li>
-                            <li>
-                                <Link to="/contact" className="text-sm text-gray-600 hover:text-blue-600 transition-colors">
-                                    Hubungi Kami
-                                </Link>
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-
-                {/* Bottom Section */}
-                <div className="mt-8 pt-8 border-t border-gray-200 flex flex-col sm:flex-row justify-between items-center">                    <p className="text-sm text-gray-500">
-                    © {currentYear} PeerNote. Hak cipta dilindungi.
-                </p>
-
-                    {/* Social Links */}
-                    <div className="flex space-x-4 mt-4 sm:mt-0">
-                        <a href="#" className="text-gray-400 hover:text-gray-600 transition-colors">
-                            <Github className="h-5 w-5" />
-                        </a>
-                        <a href="#" className="text-gray-400 hover:text-gray-600 transition-colors">
-                            <Twitter className="h-5 w-5" />
-                        </a>
-                        <a href="#" className="text-gray-400 hover:text-gray-600 transition-colors">
-                            <Mail className="h-5 w-5" />
-                        </a>
-                    </div>
-                </div>
+  return (
+    <footer
+      className={
+        isDark
+          ? "bg-slate-950 text-slate-400 py-12 font-['Hanken_Grotesk']"
+          : "bg-white border-t border-slate-200 font-['Hanken_Grotesk']"
+      }
+    >
+      <div
+        className={`${
+          isDark ? "max-w-6xl" : "max-w-7xl py-8"
+        } mx-auto px-4 sm:px-6 lg:px-8`}
+      >
+        <div
+          className={`grid grid-cols-1 md:grid-cols-4 gap-${
+            isDark ? "8 mb-8" : "6"
+          }`}
+        >
+          <div className="col-span-1 md:col-span-2">
+            <div className="mb-3">
+              <BrandLogo
+                iconVariant={isDark ? "blue" : "dark"}
+                textVariant={isDark ? "light" : "dark"}
+              />
             </div>
-        </footer>
-    );
+            <p
+              className={`text-base leading-relaxed max-w-md ${
+                isDark ? "text-slate-400" : "text-slate-600"
+              }`}
+            >
+              Platform berbagi catatan untuk mahasiswa dan pelajar di Indonesia.
+              Saling unggah, unduh, dan diskusi materi belajar.
+            </p>
+          </div>
+
+          <div>
+            <h3
+              className={`text-base font-medium mb-3 ${
+                isDark ? "text-white" : "text-slate-900"
+              }`}
+            >
+              Platform
+            </h3>
+            <ul
+              className={`space-y-2 text-base ${
+                isDark ? "" : "text-slate-600"
+              }`}
+            >
+              <li>
+                <Link
+                  to="/notes"
+                  className={isDark ? "hover:text-white" : "hover:text-blue-600"}
+                >
+                  Jelajahi Catatan
+                </Link>
+              </li>
+              <li>
+                <Link
+                  to="/upload"
+                  className={isDark ? "hover:text-white" : "hover:text-blue-600"}
+                >
+                  Upload Catatan
+                </Link>
+              </li>
+              <li>
+                <Link
+                  to="/forum"
+                  className={isDark ? "hover:text-white" : "hover:text-blue-600"}
+                >
+                  Forum
+                </Link>
+              </li>
+              <li>
+                <Link
+                  to="/leaderboard"
+                  className={isDark ? "hover:text-white" : "hover:text-blue-600"}
+                >
+                  Papan Peringkat
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h3
+              className={`text-base font-medium mb-3 ${
+                isDark ? "text-white" : "text-slate-900"
+              }`}
+            >
+              Dukungan
+            </h3>
+            <ul
+              className={`space-y-2 text-base ${
+                isDark ? "" : "text-slate-600"
+              }`}
+            >
+              <li>
+                <Link
+                  to="/help"
+                  className={isDark ? "hover:text-white" : "hover:text-blue-600"}
+                >
+                  Pusat Bantuan
+                </Link>
+              </li>
+              <li>
+                <Link
+                  to="/privacy"
+                  className={isDark ? "hover:text-white" : "hover:text-blue-600"}
+                >
+                  Kebijakan Privasi
+                </Link>
+              </li>
+              <li>
+                <Link
+                  to="/terms"
+                  className={isDark ? "hover:text-white" : "hover:text-blue-600"}
+                >
+                  Syarat Layanan
+                </Link>
+              </li>
+              <li>
+                <Link
+                  to="/contact"
+                  className={isDark ? "hover:text-white" : "hover:text-blue-600"}
+                >
+                  Hubungi Kami
+                </Link>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div
+          className={`pt-6 border-t flex flex-col sm:flex-row justify-between items-center gap-2 ${
+            isDark ? "border-slate-800" : "mt-6 border-slate-200"
+          }`}
+        >
+          <p className="text-base text-slate-500">
+            © {currentYear} PeerNote. Hak cipta dilindungi.
+          </p>
+        </div>
+      </div>
+    </footer>
+  );
 };
 
 export default Footer;
-
-

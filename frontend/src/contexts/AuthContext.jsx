@@ -44,8 +44,12 @@ export const AuthProvider = ({ children }) => {
         const updatedUser = response.data.user;
         setUser(updatedUser);
         localStorage.setItem("user", JSON.stringify(updatedUser));
-        console.log("User data refreshed:", updatedUser);
         return updatedUser;
+      } else {
+        localStorage.removeItem("token");
+        localStorage.removeItem("user");
+        setUser(null);
+        setIsAuthenticated(false);
       }
     } catch (error) {
       console.warn("Failed to refresh user data:", error);

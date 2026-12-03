@@ -18,3 +18,5 @@ export { default as SearchDropdown } from "./SearchDropdown";
 export { default as NotificationDropdown } from "./NotificationDropdown";
 export { default as Rating } from "./Rating";
 export { default as ProtectedRoute } from "./ProtectedRoute";
+export { default as BrandLogo } from "./BrandLogo";
+export { default as PasswordInput } from "./PasswordInput";
