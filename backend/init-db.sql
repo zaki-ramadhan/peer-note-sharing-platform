@@ -1,0 +1,56 @@
+CREATE DATABASE IF NOT EXISTS peer_notes CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE peer_notes;
+
+CREATE TABLE IF NOT EXISTS users (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(100) NOT NULL,
+  email VARCHAR(255) NOT NULL UNIQUE,
+  university VARCHAR(150) NOT NULL,
+  password VARCHAR(255) NOT NULL,
+  avatar VARCHAR(500),
+  points INT DEFAULT 0,
+  role VARCHAR(50) DEFAULT 'user',
+  total_uploads INT DEFAULT 0,
+  total_downloads INT DEFAULT 0,
+  average_rating DECIMAL(3,2) DEFAULT 0.00,
+  badges JSON,
+  bio TEXT,
+  year VARCHAR(50) DEFAULT '',
+  is_active BOOLEAN DEFAULT TRUE,
+  last_active TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS notes (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  user_id INT NOT NULL,
+  title VARCHAR(255) NOT NULL,
+  subject VARCHAR(100) NOT NULL,
+  description TEXT,
+  file_name VARCHAR(255) NOT NULL,
+  file_path VARCHAR(255) NOT NULL,
+  file_size INT NOT NULL,
+  file_type VARCHAR(50),
+  tags JSON,
+  downloads INT DEFAULT 0,
+  rating DECIMAL(2,1) DEFAULT 0.0,
+  rating_count INT DEFAULT 0,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  INDEX idx_notes_user_id (user_id),
+  INDEX idx_notes_subject (subject),
+  INDEX idx_notes_created_at (created_at)
+);
+
+CREATE TABLE IF NOT EXISTS ratings (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  note_id INT NOT NULL,
+  user_id INT NOT NULL,
+  rating TINYINT(1) NOT NULL,
+  review TEXT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  UNIQUE KEY unique_user_note_rating (user_id, note_id)
+);
+
